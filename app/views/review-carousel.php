@@ -69,7 +69,6 @@ if ($demo) {
             <button type="button" class="review-prev" aria-label="Previous review"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
             <div class="review-dots"></div>
             <button type="button" class="review-next" aria-label="Next review"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
-            <button type="button" class="review-pause" aria-label="Pause automatic sliding">Pause</button>
         </div>
         <a class="review-jump" href="#write-review">Write a review <span aria-hidden="true">↓</span></a>
     </div>

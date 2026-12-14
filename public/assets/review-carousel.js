@@ -6,12 +6,10 @@ if (carousel) {
     const cards = [...track.children];
     const controls = carousel.querySelector('.review-controls');
     const dots = controls.querySelector('.review-dots');
-    const pause = controls.querySelector('.review-pause');
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const hover = matchMedia('(hover: hover)');
     const reduceMotion = () => reduced.matches && document.documentElement.dataset.motion !== 'full';
     let visible = false;
-    let paused = reduceMotion();
     let timer;
     let step = 1;
     let positions = 1;
@@ -27,20 +25,13 @@ if (carousel) {
 
     function schedule() {
         clearTimeout(timer);
-        if (!paused && visible && !document.hidden && positions > 1 &&
+        if (!reduceMotion() && visible && !document.hidden && positions > 1 &&
             !(hover.matches && track.matches(':hover')) && !track.matches(':focus-within, :active')) {
             timer = setTimeout(() => {
                 show(position() + 1);
                 schedule();
             }, 5500);
         }
-    }
-
-    function setPaused(value) {
-        paused = value;
-        pause.textContent = paused ? 'Resume' : 'Pause';
-        pause.setAttribute('aria-label', pause.textContent + ' automatic sliding');
-        schedule();
     }
 
     function updateDots() {
@@ -77,7 +68,6 @@ if (carousel) {
 
     controls.querySelector('.review-prev').addEventListener('click', () => show(position() - 1));
     controls.querySelector('.review-next').addEventListener('click', () => show(position() + 1));
-    pause.addEventListener('click', () => setPaused(!paused));
     controls.addEventListener('click', schedule);
     track.addEventListener('scroll', () => {
         updateDots();
@@ -86,12 +76,11 @@ if (carousel) {
     for (const event of ['pointerenter', 'pointerleave', 'focusin', 'focusout', 'pointerdown', 'pointerup']) {
         track.addEventListener(event, schedule);
     }
-    reduced.addEventListener('change', () => setPaused(reduceMotion()));
+    reduced.addEventListener('change', schedule);
     document.addEventListener('visibilitychange', schedule);
     new IntersectionObserver(([entry]) => {
         visible = entry.isIntersecting;
         schedule();
     }).observe(track);
     new ResizeObserver(layout).observe(track);
-    setPaused(paused);
 }
