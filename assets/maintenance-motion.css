@@ -122,15 +122,8 @@
     .process li:not(:last-child)::after { animation-name: handoff-down }
 }
 
-/* Full-motion previews include the local PHP development server. */
-@media (prefers-reduced-motion: reduce) {
-    html:not([data-motion=full]) :is(.diagnostic, .process) *,
-    html:not([data-motion=full]) .process li:not(:last-child)::after {
-        animation: none;
-    }
-    html:not([data-motion=full]) .diagnostic .meter { stroke-dasharray: 76 100 }
-    html:not([data-motion=full]) .process .rays { opacity: 1 }
-}
+html[data-motion=off] .diagnostic .meter { stroke-dasharray: 76 100 }
+html[data-motion=off] .process .rays { opacity: 1 }
 
 .server-scene .bay-light { opacity: 0 }
 @keyframes check-bay {

@@ -6,6 +6,9 @@
                 <img src="/assets/img/ui/location-blue.png" alt="" width="15" height="15">
                 <span><?= escape(ADDRESS) ?></span><span>Houston, TX</span>
             </a>
+            <button type="button" class="motion-switch" role="switch" aria-checked="true" hidden>
+                Motion <span aria-hidden="true"></span>
+            </button>
             <a class="about-link" href="<?= ABOUT ?>"<?= $isAbout ? ' aria-current="page"' : '' ?>>About us</a>
             <a href="<?= $contactUrl ?? CONTACT ?>">Contact us</a>
         </div>

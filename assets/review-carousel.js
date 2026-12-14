@@ -6,9 +6,8 @@ if (carousel) {
     const cards = [...track.children];
     const controls = carousel.querySelector('.review-controls');
     const dots = controls.querySelector('.review-dots');
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const hover = matchMedia('(hover: hover)');
-    const reduceMotion = () => reduced.matches && document.documentElement.dataset.motion !== 'full';
+    const reduceMotion = () => document.documentElement.dataset.motion === 'off';
     let visible = false;
     let timer;
     let step = 1;
@@ -76,7 +75,10 @@ if (carousel) {
     for (const event of ['pointerenter', 'pointerleave', 'focusin', 'focusout', 'pointerdown', 'pointerup']) {
         track.addEventListener(event, schedule);
     }
-    reduced.addEventListener('change', schedule);
+    document.addEventListener('motionchange', () => {
+        if (reduceMotion()) show(position());
+        schedule();
+    });
     document.addEventListener('visibilitychange', schedule);
     new IntersectionObserver(([entry]) => {
         visible = entry.isIntersecting;

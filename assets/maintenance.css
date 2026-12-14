@@ -190,9 +190,7 @@ html:has(.quote[open]) { overflow: hidden }
     animation: enquiry-spin .75s linear infinite;
 }
 @keyframes enquiry-spin { to { transform: rotate(360deg) } }
-@media (prefers-reduced-motion: reduce) {
-    html:not([data-motion=full]) .contact .button:disabled::before { display: none }
-}
+html[data-motion=off] .contact .button:disabled::before { display: none }
 .contact-confirmation:not([hidden]) {
     display: flex; align-items: center; gap: 16px; padding: 20px;
     background: var(--pale); border-left: 4px solid var(--blue); border-radius: 8px;

@@ -25,7 +25,7 @@
     <div class="wrap about-grid">
         <div class="reasons-art">
             <h2 id="reasons-title">Why us?</h2>
-            <img src="/assets/img/support-stack.svg<?= !empty($fullMotion) ? '?v=2#full' : '' ?>" alt="" width="360" height="400" loading="lazy">
+            <img src="/assets/img/support-stack.svg?v=3" alt="" width="360" height="400" loading="lazy">
         </div>
         <div class="reason-list">
             <div class="reason">

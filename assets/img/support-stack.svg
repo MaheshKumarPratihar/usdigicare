@@ -54,10 +54,8 @@
         18%, 65% { opacity: .95 }
         100% { opacity: 0; transform: translateY(-116px) }
       }
-      @media (prefers-reduced-motion: reduce) {
-        svg:not(:target) * { animation: none }
-        svg:not(:target) .sweep { display: none }
-      }
+      svg:not(:target) * { animation: none }
+      svg:not(:target) .sweep { display: none }
     </style>
   </defs>
   <ellipse cx="180" cy="195" rx="180" ry="192" fill="url(#aura)"/>

@@ -41,7 +41,4 @@
     to { transform: scale(3.2); opacity: 0 }
 }
 .support-map.away :is(.packet, .ping) { animation-play-state: paused }
-@media (prefers-reduced-motion: reduce) {
-    .support-map .ping { animation: none; opacity: .4 }
-    .support-map .packet { animation-duration: 7s }
-}
+html[data-motion=off] .support-map .ping { opacity: .4 }

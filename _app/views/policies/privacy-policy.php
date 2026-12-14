@@ -11,6 +11,7 @@
 
 <h2 id="cookies">Cookie notice</h2>
 <p>Our homepage review form and service contact forms use a session cookie. It gives your browser a temporary identifier so the server can check form submissions, limit repeated requests and show a confirmation. Your message stays on the server. Blocking this cookie may prevent the form from working.</p>
+<p>When you use the Motion switch, we save your choice in this browser’s local storage. You can change it at any time using the same switch. Clearing site data restores the default setting of motion on.</p>
 <p>The current website uses no advertising cookies, third-party analytics or embedded chat service. The Help button opens our contact form. If we introduce optional tracking, we will describe it here and provide the choices required before it starts.</p>
 
 <h2>Who can see your information</h2>
