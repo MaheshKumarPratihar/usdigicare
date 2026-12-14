@@ -143,3 +143,9 @@ For privacy scope and handling, see the [Texas Attorney General](https://www.tex
 ## About US Digi Care
 
 Edit [about.php](app/views/about.php) for the story and four reasons to choose US Digi Care. [about.css](public/assets/about.css) controls the layout. The workbench scene is illustrative. The animated shield in [support-stack.svg](public/assets/img/support-stack.svg) respects reduced motion. Before publishing, verify that the approval, scheduling and follow-up practices described match the way your team operates.
+
+## Temporary Hostinger deployment
+
+The [temporary US Digi Care site](https://velvety-darkgray-fish-49.hostingersite.com/) uses the `hostinger` branch of `MaheshKumarPratihar/usdigicare`. Edit `main` only. GitHub Actions validates pull requests and pushes to `main`. After a successful push or a manual run on `main`, the publish job updates the deployment branch if the site files changed. Hostinger watches that branch. No hosting credentials are stored in GitHub Actions.
+
+Run `bash scripts/hostinger.sh` to test the package from the current commit without publishing. The package includes the front controller, assets, Apache rules and the PHP application under a protected `_app/` directory. The private `storage/` directory sits alongside `public_html/` and stays on the server across deployments. Monitor it for inquiries and reviews. The local color preview and local submissions are excluded.

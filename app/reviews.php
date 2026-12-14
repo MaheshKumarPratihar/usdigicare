@@ -28,7 +28,7 @@ function reviewError(array $fields): string
 // Read only the separate, manually curated public list. Never render the inbox.
 function publishedReviews(): array
 {
-    $file = __DIR__ . '/../storage/published-reviews.jsonl';
+    $file = STORAGE . '/published-reviews.jsonl';
     $reviews = [];
     if (is_readable($file)) {
         foreach (file($file, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) ?: [] as $line) {
@@ -68,7 +68,7 @@ function handleReview(): array
         http_response_code(422);
     } else {
         $line = json_encode(['received' => gmdate('c')] + $fields, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE) . "\n";
-        $saved = @file_put_contents(__DIR__ . '/../storage/reviews.jsonl', $line, FILE_APPEND | LOCK_EX);
+        $saved = @file_put_contents(STORAGE . '/reviews.jsonl', $line, FILE_APPEND | LOCK_EX);
         if ($saved === strlen($line)) {
             $_SESSION['last_review'] = time();
             $_SESSION['review_received'] = true;

@@ -1,7 +1,9 @@
 <?php
 declare(strict_types=1);
 
-const APP = __DIR__ . '/../app';
+// The Hostinger branch has a single document root. Keep submissions one level above it.
+define('APP', is_dir(__DIR__ . '/_app') ? __DIR__ . '/_app' : __DIR__ . '/../app');
+const STORAGE = __DIR__ . '/../storage';
 require APP . '/config/site.php';
 require APP . '/config/policies.php';
 require APP . '/Integrations.php';
@@ -25,6 +27,10 @@ if (!$isHome && !$isService && !$isPolicy && !$isAbout) {
     exit('Page not found. <a href="/">Return home</a>');
 }
 
+if (($isHome || $isService) && !is_dir(STORAGE)) {
+    // The form handlers already report a failed write if hosting permissions prevent creation.
+    @mkdir(STORAGE, 0700);
+}
 if ($isHome) {
     require APP . '/reviews.php';
     $reviewForm = handleReview();

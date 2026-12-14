@@ -1,5 +1,6 @@
 DirectoryIndex index.php
 RewriteEngine On
+RewriteRule ^(_app|storage|\.git)(/|$) - [F,NC,L]
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule ^ index.php [L]

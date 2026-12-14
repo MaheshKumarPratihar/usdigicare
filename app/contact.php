@@ -69,7 +69,7 @@ function validationError(array $fields): string
 
 function storeEnquiry(array $fields): bool
 {
-    $file = dirname(__DIR__) . '/storage/enquiries.jsonl';
+    $file = STORAGE . '/enquiries.jsonl';
     $line = json_encode(['received' => gmdate('c')] + $fields, JSON_INVALID_UTF8_SUBSTITUTE | JSON_UNESCAPED_UNICODE) . "\n";
     return @file_put_contents($file, $line, FILE_APPEND | LOCK_EX) === strlen($line);
 }
