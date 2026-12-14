@@ -1,6 +1,7 @@
 <?php
 // Keep fictional layout examples separate from published customer submissions.
-$demo = !$reviews && !empty($localPreview);
+$temporarySite = strtolower($_SERVER['HTTP_HOST'] ?? '') === 'velvety-darkgray-fish-49.hostingersite.com';
+$demo = !$reviews && (!empty($localPreview) || $temporarySite);
 $slides = $reviews;
 if ($demo) {
     $slides = [
@@ -37,9 +38,9 @@ if ($demo) {
 ?>
 <?php if ($slides): ?>
     <div class="review-carousel wrap" role="group" aria-roledescription="carousel" aria-labelledby="reviews-title">
-        <h2 id="reviews-title">Customer reviews</h2>
+        <h2 id="reviews-title"><?= $demo ? 'Sample reviews' : 'Customer reviews' ?></h2>
         <?php if ($demo): ?>
-            <p class="review-caption">Design preview · These reviews, names and ratings are fictional.</p>
+            <p class="review-caption">These seven examples use fictional names, ratings and reviews to illustrate our services.</p>
         <?php else: ?>
             <p class="review-caption">Customers share their experiences with <?= escape(COMPANY) ?>.</p>
         <?php endif; ?>
@@ -59,7 +60,7 @@ if ($demo) {
                         <span class="review-avatar" aria-hidden="true"><?= escape($initials) ?></span>
                         <span>
                             <?= escape($name) ?>
-                            <?php if ($demo): ?><small><?= escape($entry['service']) ?></small><?php endif; ?>
+                            <?php if ($demo): ?><small><?= escape($entry['service']) ?> · Sample</small><?php endif; ?>
                         </span>
                     </figcaption>
                 </figure>
