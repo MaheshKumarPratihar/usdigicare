@@ -183,7 +183,23 @@ html:has(.quote[open]) { overflow: hidden }
 .quote .agreement a { color: var(--link, #16469f); text-underline-offset: 2px }
 .quote .agreement + .agreement { margin-top: 10px }
 .quote .button { margin-top: 22px; min-height: 46px; padding: 0 24px; text-transform: none; font-size: 16px; border-radius: 7px; font-weight: 600; background: var(--action, #b94318); color: var(--action-text, white); box-shadow: none }
-.quote .button:disabled { opacity: .7; cursor: wait }
+.contact .button:disabled { cursor: wait; transform: none }
+.contact .button:disabled::before {
+    content: ''; width: 1em; height: 1em; margin-right: 4px; border-radius: 50%;
+    border: 2px solid currentColor; border-right-color: transparent;
+    animation: enquiry-spin .75s linear infinite;
+}
+@keyframes enquiry-spin { to { transform: rotate(360deg) } }
+@media (prefers-reduced-motion: reduce) {
+    html:not([data-motion=full]) .contact .button:disabled::before { display: none }
+}
+.contact-confirmation:not([hidden]) {
+    display: flex; align-items: center; gap: 16px; padding: 20px;
+    background: var(--pale); border-left: 4px solid var(--blue); border-radius: 8px;
+}
+.contact-confirmation svg { flex: none }
+.contact-confirmation strong { display: block; color: var(--navy); font-size: 1.125em }
+.contact-confirmation:focus { outline: none }
 .quote [role=alert] { font-size: 14px; margin-top: 14px }
 #offers { scroll-margin-top: 35vh }
 @media (max-width: 700px) {

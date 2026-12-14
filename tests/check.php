@@ -200,6 +200,8 @@ foreach (SERVICE_PAGES as $serviceKey => $url) {
     check(str_contains($html, 'id="plans"'), "plans anchor for $serviceKey");
     check(substr_count($html, 'action="' . $contactUrl . '"') === 2, "both $serviceKey forms use correct endpoint");
     check(str_contains($html, 'name="' . COUNT_FIELDS[$serviceKey] . '"'), "correct count field for $serviceKey");
+    check(substr_count($html, 'within the next 24 hours') === 2, "contact and quote response time for $serviceKey");
+    check(str_contains($html, 'class="contact-confirmation" role="status" tabindex="-1" hidden'), "no initial confirmation for $serviceKey");
     check(!str_contains($html, '€'), 'no imported prices');
     check(substr_count($html, 'class="step-art"') === 5, "five steps for $serviceKey");
     if ($serviceKey === 'inventory') {

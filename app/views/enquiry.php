@@ -30,7 +30,8 @@
                 <span>I have read the <a target="_blank" rel="noopener" href="<?= HOME ?>privacy-policy<?= $name === 'cookie' ? '#cookies' : '' ?>"><?= $policy ?></a></span>
             </label>
         <?php endforeach; ?>
-        <?php if ($quote): ?><p role="alert" tabindex="-1" hidden></p><?php endif; ?>
-        <button class="button" type="submit"><?= $quote ? 'Request quote' : 'Send' ?></button>
+        <?php $error = $quote ? '' : $form['error']; ?>
+        <p role="alert" tabindex="-1"<?= $error ? '' : ' hidden' ?>><?= escape($error) ?></p>
+        <button class="button" type="submit" aria-live="polite"><?= $quote ? 'Request quote' : 'Send' ?></button>
     </div>
 </form>

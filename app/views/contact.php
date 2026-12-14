@@ -18,11 +18,13 @@ $quoteExample = match ($serviceKey) {
 ?>
 <section class="wrap contact" id="contact">
     <h2>Contact Us</h2>
-    <?php if ($form['success']): ?>
-        <p role="status">Thank you. Your enquiry has been received.</p>
-    <?php elseif ($form['error']): ?>
-        <p role="alert"><?= escape($form['error']) ?></p>
-    <?php endif; ?>
+    <div class="contact-confirmation" role="status" tabindex="-1"<?= $form['success'] ? '' : ' hidden' ?>>
+        <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+            <circle cx="18" cy="18" r="18" fill="currentColor"/>
+            <path d="m10 18 5 5 11-11" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <p><strong>Thank you! We’ve received your query.</strong> We’ll contact you within the next 24 hours.</p>
+    </div>
     <?php
     $quote = false;
     $values = $form;
@@ -48,7 +50,7 @@ $quoteExample = match ($serviceKey) {
         require APP . '/views/enquiry.php';
         ?>
         <div class="receipt" role="status" hidden>
-            <p>Thank you. We’ve received your request and will use the contact details you provided to follow up.</p>
+            <p>Thank you! We’ve received your quote request. We’ll contact you within the next 24 hours.</p>
             <button type="button" class="button">Done</button>
         </div>
     </div>

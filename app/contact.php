@@ -74,7 +74,7 @@ function storeEnquiry(array $fields): bool
     return @file_put_contents($file, $line, FILE_APPEND | LOCK_EX) === strlen($line);
 }
 
-function handleContact(string $serviceKey): array
+function handleContact(string $serviceKey, bool $json = false): array
 {
     session_start(['cookie_httponly' => true, 'cookie_samesite' => 'Lax', 'cookie_secure' => !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off']);
     $_SESSION['token'] ??= bin2hex(random_bytes(32));
@@ -118,7 +118,7 @@ function handleContact(string $serviceKey): array
         $form['error'] = 'Unable to save your enquiry. Please try again later.';
     } else {
         $_SESSION['last_submission'] = time();
-        if (isset($fields['kind'])) {
+        if ($json) {
             $_SESSION['token'] = bin2hex(random_bytes(32));
             $form['success'] = true;
             return $form;

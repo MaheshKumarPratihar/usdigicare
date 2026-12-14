@@ -32,8 +32,10 @@ if ($isHome) {
 } elseif ($isService) {
     require APP . '/config/plans.php';
     require APP . '/contact.php';
-    $form = handleContact($serviceKey);
-    if (isset($form['kind'])) {
+    $json = $_SERVER['REQUEST_METHOD'] === 'POST'
+        && (($_SERVER['HTTP_ACCEPT'] ?? '') === 'application/json' || ($_POST['kind'] ?? '') === 'quote');
+    $form = handleContact($serviceKey, $json);
+    if ($json) {
         header('Content-Type: application/json; charset=utf-8');
         echo json_encode(['success' => $form['success'], 'error' => $form['error'], 'token' => $_SESSION['token']]);
         exit;

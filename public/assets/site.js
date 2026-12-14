@@ -81,6 +81,71 @@ if (motion === 'full' || motion === 'system') {
     }
 }
 
+function bindEnquiry(form, onSuccess) {
+    const submit = form.querySelector('[type=submit]');
+    const label = submit.textContent;
+    const alert = form.querySelector('[role=alert]');
+    const dialog = form.closest('dialog');
+    let pending;
+    dialog?.addEventListener('close', () => pending?.abort());
+
+    form.addEventListener('submit', async event => {
+        event.preventDefault();
+        if (submit.disabled) return;
+        const data = new FormData(form);
+        for (const field of form.elements) field.disabled = true;
+        submit.textContent = 'Sending…';
+        form.setAttribute('aria-busy', 'true');
+        alert.hidden = true;
+        pending = new AbortController();
+        const timeout = setTimeout(() => pending.abort(), 20000);
+        // Keep feedback visible for fast saves without delaying the POST.
+        const minimum = new Promise(resolve => setTimeout(resolve, 900));
+        try {
+            const response = await fetch(form.action, {
+                method: 'POST', headers: {Accept: 'application/json'},
+                body: data, signal: pending.signal
+            });
+            const result = await response.json();
+            clearTimeout(timeout);
+            for (const token of document.querySelectorAll('.contact input[name=token]')) {
+                token.defaultValue = result.token;
+            }
+            await minimum;
+            if (pending.signal.aborted) return;
+            if (response.ok && result.success) {
+                onSuccess();
+                return;
+            }
+            alert.textContent = result.error || 'Unable to save your request. Please try again.';
+        } catch {
+            alert.textContent = 'We couldn’t confirm delivery. Check your connection and try again.';
+        } finally {
+            clearTimeout(timeout);
+            pending = null;
+            form.removeAttribute('aria-busy');
+            for (const field of form.elements) field.disabled = false;
+            submit.textContent = label;
+        }
+        if (dialog && !dialog.open) return;
+        alert.hidden = false;
+        alert.focus();
+    });
+}
+
+const general = document.querySelector('#contact form');
+if (general && window.fetch) {
+    const confirmation = document.querySelector('.contact-confirmation');
+    general.addEventListener('input', () => { confirmation.hidden = true; });
+    bindEnquiry(general, () => {
+        general.reset();
+        general.elements.plan.value = general.elements.message.value = '';
+        confirmation.hidden = false;
+        confirmation.focus({preventScroll: true});
+        document.getElementById('contact').scrollIntoView();
+    });
+}
+
 const quote = document.querySelector('dialog.quote');
 if (quote && quote.showModal && window.fetch) {
     const form = quote.querySelector('form');
@@ -88,10 +153,8 @@ if (quote && quote.showModal && window.fetch) {
     const title = quote.querySelector('h2');
     const alert = form.querySelector('[role=alert]');
     const receipt = quote.querySelector('.receipt');
-    const submit = form.querySelector('[type=submit]');
     const links = Array.from(document.querySelectorAll('[data-plan]'));
     let activeLink;
-    let pending;
 
     function openQuote(link) {
         activeLink = link;
@@ -115,7 +178,6 @@ if (quote && quote.showModal && window.fetch) {
         if (event.target === quote) quote.close();
     });
     quote.addEventListener('close', () => {
-        pending?.abort();
         if (form.hidden) {
             form.reset();
             form.hidden = intro.hidden = false;
@@ -125,48 +187,16 @@ if (quote && quote.showModal && window.fetch) {
         activeLink.focus({preventScroll: true});
     });
 
-    form.addEventListener('submit', async event => {
-        event.preventDefault();
-        if (submit.disabled) return;
-        submit.disabled = true;
-        submit.textContent = 'Sending…';
-        alert.hidden = true;
-        pending = new AbortController();
-        const timeout = setTimeout(() => pending.abort(), 20000);
-        try {
-            const response = await fetch(form.action, {
-                method: 'POST', body: new FormData(form), signal: pending.signal
-            });
-            const result = await response.json();
-            for (const token of document.querySelectorAll('.contact input[name=token]')) {
-                token.defaultValue = result.token;
-            }
-            if (!response.ok || !result.success) {
-                alert.textContent = result.error || 'Unable to save your request. Please try again.';
-            } else {
-                form.hidden = intro.hidden = true;
-                receipt.hidden = false;
-                quote.scrollTop = 0;
-                receipt.querySelector('button').focus();
-                return;
-            }
-        } catch {
-            alert.textContent = 'We couldn’t confirm delivery. Check your connection and try again.';
-        } finally {
-            clearTimeout(timeout);
-            pending = null;
-            submit.disabled = false;
-            submit.textContent = 'Request quote';
-        }
-        if (!quote.open) return;
-        alert.hidden = false;
-        alert.focus();
+    bindEnquiry(form, () => {
+        form.hidden = intro.hidden = true;
+        receipt.hidden = false;
+        quote.scrollTop = 0;
+        receipt.querySelector('button').focus();
     });
 
     const plan = new URLSearchParams(location.search).get('plan');
     const initial = links.find(link => link.dataset.plan === plan);
     if (initial) {
-        const general = document.querySelector('#contact form');
         general.elements.plan.value = general.elements.message.value = '';
         history.replaceState(null, '', location.pathname + '#offers');
         initial.scrollIntoView({block: 'center'});
