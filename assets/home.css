@@ -1,0 +1,238 @@
+.hero { position: relative; isolation: isolate; overflow: clip; background: #071431; color: white; height: 558px }
+.hero .wrap { padding-top: 104px }
+.hero h1 { font-size: 60px; line-height: 70px; text-transform: uppercase }
+.hero p { margin: 25px 0 51px; font-size: 28px; line-height: 36px }
+.hero-actions { display: flex; align-items: center; gap: 28px }
+.hero-actions .button { min-height: 42px }
+.explore, .featured-heading a, .featured-service > span {
+    display: inline-flex; gap: 9px; align-items: center; font-size: 15px; font-weight: 600;
+}
+.explore span, .featured-heading span, .featured-service span span { font-size: 21px; line-height: 1 }
+.explore:is(:hover, :focus-visible) { color: var(--orange) }
+.featured { padding-block: clamp(42px, 4vw, 68px) clamp(48px, 5vw, 80px); max-width: 1340px }
+.featured-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 36px }
+.featured-heading a, .featured-service > span { color: var(--link, var(--blue)) }
+.featured-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) }
+.featured-service {
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+    padding: 0 clamp(14px, 1.4vw, 24px) 6px;
+}
+.featured-service + .featured-service { border-left: 1px solid color-mix(in srgb, var(--blue) 18%, white) }
+.featured-service .diagnostic { display: block; width: min(100%, 236px); height: auto; aspect-ratio: 560 / 440 }
+.featured-service h3 { margin: 18px 0 10px; font: 600 clamp(17px, 1.4vw, 21px)/1.35 Poppins, sans-serif }
+.featured-service p { max-width: 35ch; text-wrap: pretty; margin-bottom: 20px; font-size: 15px; line-height: 1.65 }
+.featured-service > span { margin-top: auto }
+.featured-heading a:hover, .featured-service:is(:hover, :focus-visible) > span { color: var(--card-accent, #b94318) }
+@media (prefers-reduced-motion: no-preference) {
+    .featured-service span span { transition: transform .2s }
+    .featured-service:is(:hover, :focus-visible) span span { transform: translateX(5px) }
+}
+.home-about { background: var(--pale) }
+
+.about {
+    display: grid;
+    grid-template-columns: 48% 46%;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1160px;
+    padding-block: 50px;
+}
+.about-copy p { margin: 32px 0 10px; line-height: 28px }
+.about-copy a { font-size: 14px; color: var(--orange); font-weight: 500 }
+.about-copy a:hover { text-decoration: underline }
+.about-copy span { font-size: 21px; vertical-align: -1px; margin-left: 3px }
+
+/* Allow space beside the service descriptions for the floating contact link. */
+@media (min-width: 971px) {
+    .featured, .about { width: calc(100% - 168px) }
+}
+@media (max-width: 1290px) {
+    .hero h1 { font-size: 4vw; line-height: 1.2 }
+    .hero { height: clamp(440px, 39vw, 558px) }
+    .hero .wrap { padding-top: 7vw }
+    .hero p { margin: 24px 0 36px }
+}
+@media (max-width: 1230px) {
+    .featured-list { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 38px }
+    .featured-service:nth-child(odd) { border-left: none }
+    .featured-service h3 { font-size: 20px }
+}
+@media (max-width: 970px) {
+    .call { display: none }
+    .hero { height: 392px }
+    .hero .wrap { padding-top: 70px }
+    .hero h1 { font-size: 4.3vw }
+    .hero p { margin: 16px 0 30px; font-size: 22px }
+}
+@media (max-width: 650px) {
+    .hero .wrap { text-align: center; padding-top: clamp(28px, 7vw, 48px) }
+    .hero h1 { font-size: clamp(26px, 7.6vw, 40px) }
+    .hero p { font-size: 19px; line-height: 26px; margin: 14px 0 20px }
+    .hero-actions { gap: 18px; justify-content: center }
+    .hero-actions .button { min-width: 120px; min-height: 38px; font-size: 13px }
+    .explore, .featured-heading a { font-size: 13px; gap: 5px }
+    .featured-heading { margin-bottom: 22px }
+    .featured-heading h2 { font-size: clamp(21px, 5.9vw, 27px) }
+    .featured-list { grid-template-columns: 1fr; gap: 0 }
+    .featured-service { padding: 0 0 28px }
+    .featured-service + .featured-service {
+        border-left: none; border-top: 1px solid color-mix(in srgb, var(--blue) 18%, white); padding-top: 24px;
+    }
+    .featured-service:last-child { padding-bottom: 0 }
+    .featured-service .diagnostic { width: 184px }
+    .featured-service h3 { margin: 10px 0 6px }
+    .featured-service p { margin-bottom: 12px }
+    .about { display: flex; flex-direction: column-reverse; gap: 24px; padding-block: 40px }
+    .about-copy p { margin-top: 22px; text-align: left }
+}
+@media (max-width: 370px) {
+    .featured-heading { flex-direction: column; align-items: flex-start }
+}
+
+/* Customer feedback and common questions */
+.home-split {
+    display: grid;
+    grid-template-columns: 35% minmax(0, 1fr);
+    gap: 42px 6%;
+    max-width: 1160px;
+    padding-block: clamp(48px, 6vw, 88px);
+}
+@media (min-width: 971px) {
+    .home-split { width: calc(100% - 168px) }
+}
+.home-split h2 { text-wrap: balance; margin-bottom: 24px }
+.home-split a { color: var(--link, var(--blue)); font-weight: 600; text-decoration: underline; text-underline-offset: 3px }
+.home-split a:hover { color: var(--card-accent, #b94318) }
+.home-split > div:first-child p { max-width: 38ch; margin-bottom: 12px }
+#reviews { background: var(--pale) }
+.review-intro { align-self: center }
+.review-art { display: block; width: 168px; margin-top: 30px }
+@media (prefers-reduced-motion: no-preference) {
+    .review-art circle { animation: typing-dot 2.4s ease-in-out infinite }
+    .review-art circle:nth-child(2) { animation-delay: .18s }
+    .review-art circle:nth-child(3) { animation-delay: .36s }
+}
+@keyframes typing-dot { 0%, 30%, 100% { transform: translateY(0) } 15% { transform: translateY(-7px) } }
+.review-panel, .review-card {
+    background: white; border-radius: 12px; box-shadow: 0 8px 32px #052d3310;
+    padding: clamp(22px, 3vw, 36px);
+}
+.review-panel { align-self: center }
+.review-panel form { display: grid; gap: 18px; font-size: 15px }
+.review-panel [role=alert] { color: #a42836 }
+.review-panel legend, .review-panel label { font-weight: 600 }
+.review-fields { display: grid; grid-template-columns: auto 1fr; gap: 18px 8% }
+.review-fields small { font-weight: 400 }
+.review-fields fieldset, .review-fields legend { border: 0; margin: 0; padding: 0; min-width: 0 }
+.review-panel :is(input[type=text],textarea) {
+    display: block; width: 100%; margin-top: 6px; padding: 10px 12px; border: 1px solid #90adaa;
+    border-radius: 5px; background: white; color: inherit; font: 400 16px/1.5 Montserrat, sans-serif;
+}
+.review-panel textarea { resize: vertical; min-height: 92px }
+.review-panel :is(input[type=text],textarea):focus-visible { outline: 2px solid var(--blue); outline-offset: 1px }
+.rating { display: flex; margin-top: 6px; width: fit-content }
+.rating label { position: relative; display: grid; place-items: center; width: 42px; height: 46px; cursor: pointer }
+.rating input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; width: 100%; height: 100% }
+.rating svg { width: 32px; pointer-events: none; fill: white; stroke: var(--blue); stroke-linejoin: round; stroke-width: 1.4 }
+.rating input:focus-visible + svg { outline: 2px solid var(--blue); outline-offset: 2px }
+.rating label:has(:checked) svg, .rating label:has(~ label :checked) svg { fill: var(--orange); stroke: var(--navy) }
+@media (hover: hover) {
+    .rating:hover label svg { fill: white; stroke: var(--blue) }
+    .rating:hover label:hover svg, .rating:hover label:has(~ label:hover) svg { fill: var(--orange); stroke: var(--navy) }
+}
+#review-hint { margin-top: -12px; font-size: 13px }
+.review-panel .review-consent { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; font-weight: 400; cursor: pointer }
+.review-consent input { width: 18px; height: 18px; margin: 2px 0; flex: none; accent-color: var(--blue) }
+.review-send { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 13px }
+.review-send .button { min-height: 44px; padding-inline: 24px }
+/* The native scroller also supports touch, keyboard and no-script browsing. */
+.review-carousel {
+    max-width: 1160px; text-align: center;
+    padding-block: clamp(42px, 5vw, 74px) 36px;
+    border-bottom: 1px solid #c9dedb;
+}
+.review-carousel h2 { font: 600 clamp(30px, 3.2vw, 44px)/1.2 Poppins, sans-serif }
+.review-carousel h2::after { margin: 16px auto 20px }
+.review-caption { margin: 0 auto 24px; color: #42636a; font-size: 15px; text-wrap: balance }
+.review-track {
+    --gap: 22px; justify-content: safe center;
+    display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 2 * var(--gap)) / 3);
+    gap: var(--gap); padding-block: 10px 24px;
+    overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+    scrollbar-width: thin; scrollbar-color: var(--blue) transparent;
+}
+.review-track:has(+ .review-controls:not([hidden])) { scrollbar-width: none }
+.review-card {
+    display: flex; flex-direction: column; margin: 0; min-width: 0; text-align: left;
+    border: 1px solid #d6e5e3; border-top: 4px solid var(--blue);
+    padding: clamp(20px, 2vw, 30px); scroll-snap-align: start;
+    overflow-wrap: anywhere; box-shadow: 0 5px 12px #052d330b;
+}
+.review-stars { color: #ee9200; font-size: 23px; letter-spacing: 3px; line-height: 1.2 }
+.review-card blockquote {
+    margin: 18px 0 26px; font-size: 16px; line-height: 1.7; white-space: pre-line;
+    max-height: 13.6em; overflow-y: auto;
+}
+.review-card figcaption {
+    margin-top: auto; padding-top: 18px; border-top: 1px solid #d6e5e3;
+    display: flex; align-items: center; gap: 12px; font: 600 16px/1.35 Poppins, sans-serif;
+}
+.review-avatar {
+    display: grid; place-items: center; flex: none; width: 44px; height: 44px;
+    border-radius: 50%; text-transform: uppercase; background: var(--pale); color: var(--blue);
+}
+.review-card small { display: block; margin-top: 4px; font: 500 13px/1.4 Montserrat, sans-serif; color: #42636a }
+.review-controls:not([hidden]), .review-dots { display: flex; align-items: center; justify-content: center }
+.review-controls { gap: 14px; flex-wrap: wrap; margin-top: 4px }
+.review-controls button { display: grid; place-items: center; color: var(--navy); height: 42px; border-radius: 8px }
+.review-controls :is(.review-prev,.review-next) { width: 42px; border: 1.5px solid var(--blue) }
+.review-controls svg { width: 20px; stroke: currentColor; fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round }
+.review-controls > button:hover { color: white; background: var(--blue) }
+.review-dots button { width: 24px }
+.review-dots button::before { content: ''; width: 9px; height: 9px; background: #9ab9b6; border-radius: 50% }
+.review-dots button[aria-current=true]::before { background: var(--blue); width: 13px; height: 13px }
+.review-jump { display: inline-block; margin-top: 18px; color: var(--link, var(--blue)); font-size: 15px; font-weight: 600 }
+.review-jump:hover { text-decoration: underline }
+@media (min-width: 971px) {
+    .review-carousel { width: calc(100% - 168px) }
+}
+@media (max-width: 1100px) {
+    .review-track { grid-auto-columns: calc((100% - var(--gap)) / 2) }
+}
+@media (max-width: 680px) {
+    .review-track { grid-auto-columns: 100% }
+    .review-carousel { max-width: 460px }
+    .review-controls { gap: 6px }
+    .review-dots button { width: clamp(21px, 6.5vw, 24px) }
+    .review-caption { font-size: 14px; margin-bottom: 16px }
+}
+.faq-list { border-top: 1px solid #c9dedb }
+.faq-list details { border-bottom: 1px solid #c9dedb }
+.faq-list summary {
+    display: flex; align-items: center; justify-content: space-between; gap: 20px;
+    padding: 20px 0; font-size: 17px; line-height: 1.5; font-weight: 600;
+}
+.faq-list summary::-webkit-details-marker { display: none }
+.faq-list summary::after {
+    content: ''; width: 18px; height: 18px; flex: none; color: var(--blue);
+    background: linear-gradient(currentColor,currentColor) center / 100% 2px no-repeat,
+        linear-gradient(currentColor,currentColor) center / 2px 100% no-repeat;
+}
+.faq-list [open] summary::after { background-size: 100% 2px, 2px 0 }
+.faq-list [open] summary, .faq-list summary:hover { color: var(--blue) }
+.faq-list p { padding: 0 32px 22px 0; line-height: 1.75 }
+@media (max-width: 1050px) {
+    .review-fields { grid-template-columns: 1fr }
+}
+@media (max-width: 840px) {
+    .home-split { grid-template-columns: 1fr; gap: 24px; max-width: 640px }
+    .home-split > div:first-child p { max-width: none; margin-bottom: 4px }
+    .review-art { display: none }
+}
+@media (max-width: 650px) {
+    .home-split h2 { line-height: 1.25; margin-bottom: 18px }
+    .review-panel { padding: 20px 16px }
+    .review-send .button { width: 100% }
+    .faq-list summary { font-size: 16px; gap: 16px; padding-block: 17px }
+    .faq-list p { padding-right: 0; font-size: 15px }
+}

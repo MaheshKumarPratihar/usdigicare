@@ -1,0 +1,336 @@
+.page-title { background: linear-gradient(90deg, var(--navy), #18489a); padding: 52px 0 55px }
+.crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; color: #667393; line-height: 20.5px; font-size: 14px }
+.crumbs > * + * { padding-left: 9px; border-left: 1px solid #5c6988; line-height: 15px }
+.crumbs a:hover { text-decoration: underline }
+.crumbs span { color: #818fb1 }
+.page-title h1 { margin-top: 15px; display: flex; align-items: center; gap: 30px }
+.page-title h1::after { margin-top: 30px }
+
+.intro { display: grid; grid-template-columns: 40% 60%; padding-block: 30px; align-items: center; font-size: 18px; line-height: 28px }
+.intro .diagnostic { justify-self: center; width: min(96%, 550px); height: auto; margin-right: 5% }
+.intro p { margin: 0 0 32px; text-align: justify }
+.intro div { padding-bottom: 11px }
+.process { background: var(--pale); padding: 70px 0 80px }
+.process .wrap { display: grid; grid-template-columns: 24.5% 75.5% }
+.process h2::after { background: var(--orange) }
+.process ol { display: flex; list-style: none; padding: 0 9px; --diameter: 140px }
+.process li { position: relative; flex: 1 0 var(--diameter); font-weight: 500; text-align: center; line-height: 24px }
+.process li:last-child { flex-grow: 0 }
+.process li span { display: block; width: var(--diameter) }
+.step-art {
+    display: grid; place-items: center; width: var(--diameter); height: var(--diameter);
+    color: var(--blue); border: 1px dashed currentColor; border-radius: 50%; margin-bottom: 14px;
+}
+.step-art svg { width: 55% }
+.process li:not(:last-child)::before, .process li:not(:last-child)::after {
+    content: ''; position: absolute; top: calc(var(--diameter) / 2); left: var(--diameter);
+    right: 0; height: 1px; background: var(--blue); opacity: .4;
+}
+.process li:not(:last-child)::after {
+    width: 9px; height: 9px; border-radius: 50%; opacity: 0;
+    background: var(--orange); transform: translate(-50%, -50%);
+}
+
+.plans { padding: 96px 0 92px }
+.table-scroll { border-radius: 8px 8px 2px 2px; box-shadow: 2px 3px 14px #0002; overflow-x: auto }
+table { width: 100%; border-spacing: 0; table-layout: fixed; text-align: center; line-height: 26px; --pad: 30px }
+th, td { padding: 10px var(--pad); position: relative }
+thead th { border-top: 6px solid var(--blue); font-size: 18px; font-weight: 600; height: 121px }
+thead th:first-child { width: 33.333%; text-align: left; border-color: transparent }
+thead th:last-child { border-color: var(--orange) }
+thead h2 { font-size: 32px }
+thead h2::after { position: absolute; bottom: 0 }
+tbody th { font-weight: 500 }
+thead th:not(:first-child)::after, tbody :is(th,td)::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    height: 1px;
+    left: var(--pad);
+    right: var(--pad);
+    background: #d7d7d7;
+}
+tr > * + *::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -20px;
+    width: 20px;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, #0000000a 40%, #0002);
+}
+thead tr > * + *::before { top: -6px; height: calc(100% + 6px) }
+tfoot td { padding: 30px 5px 38px }
+.blue, .message .button { min-height: 43px; min-width: 172px; font-size: 16px; font-weight: 700 }
+.blue { background: linear-gradient(90deg, #0c43b0, #4e83ec); box-shadow: 0 2px 1px #073477, 0 4px 4px #0004 }
+
+.contact { padding: 50px 0 88px }
+.contact form { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 28px }
+.fields { display: grid; gap: 28.5px; align-content: start }
+.contact input:not([type=hidden]), textarea { display: block; width: 100%; height: 46px; border: 1px solid #bdbdbd; background: white; border-radius: 4px; padding: 9px 12px; margin-top: 4px }
+.contact input:focus, textarea:focus { outline: 2px solid var(--blue); outline-offset: 1px }
+.contact em { font-style: normal; color: var(--orange); margin-left: 3px }
+textarea { min-height: 254px; resize: vertical; margin-bottom: 31px }
+.agreement { display: flex; align-items: center; gap: 11px; font-size: 13px; line-height: 18px; color: #444; cursor: pointer }
+.agreement + .agreement { margin-top: 13px }
+.contact .agreement input[type=checkbox] { width: 18px; height: 18px; margin: 0; accent-color: var(--blue) }
+.agreement a { color: var(--orange); text-decoration: underline }
+.message .button { display: flex; margin-left: auto }
+.contact [role] { margin-top: 24px; color: #174ca6 }
+.contact [role=alert] { color: #b31d3b }
+
+@media (max-width: 1340px) {
+    .process ol { --diameter: 125px }
+    .process li { font-size: 14px }
+    table { --pad: 18px; font-size: 15px }
+    .blue { min-width: 150px; font-size: 14px }
+}
+@media (max-width: 1080px) {
+    .intro { font-size: 16px; line-height: 26px }
+    .intro p { margin: 16px 0 }
+    .page-title h1 { font-size: 44px; line-height: 60px }
+    .process .wrap { display: block }
+    .process h2 { margin-bottom: 35px }
+    .process br { display: none }
+    .plans { padding-block: 60px }
+    thead h2 { font-size: 24px }
+    thead th { height: 92px }
+}
+@media (max-width: 850px) {
+    .intro { display: flex; flex-direction: column }
+    .intro .diagnostic { width: min(390px, 100%); margin: 0 }
+    .intro p { text-align: left }
+    .process { padding: 45px 0 }
+    .process ol { --diameter: 106px; padding: 0 }
+    .plans { padding-block: 36px }
+    table { --pad: 10px; font-size: 13px; line-height: 20px }
+    tr > * + *::before { width: 8px; left: -8px }
+    thead th { font-size: 14px }
+    .blue { min-width: 0; font-size: 12px; line-height: 18px }
+    .contact form { gap: 24px }
+    .message .button { margin-top: 25px }
+}
+@media (max-width: 650px) {
+    .page-title { padding: 28px 0 }
+    .page-title h1 { font-size: clamp(26px, 7.3vw, 36px); line-height: 1.25; display: block }
+    .page-title h1::after { display: block; margin-top: 17px; width: 90px }
+    .crumbs { font-size: 11px; line-height: 16px }
+    .intro { padding-bottom: 15px }
+    .process ol { flex-direction: column; gap: 24px; --diameter: 80px }
+    .process li:not(:last-child)::before { top: 100%; left: 40px; height: 24px; width: 1px }
+    .process li:not(:last-child)::after { top: 100%; left: 40px }
+    .process li { width: auto; display: flex; align-items: center; gap: 22px; text-align: left; font-size: 15px }
+    .step-art { flex: none; margin: 0 }
+    .process li span { width: auto }
+    .contact { padding: 20px 0 64px }
+    .contact form { grid-template-columns: 1fr }
+    .fields { gap: 20px }
+    textarea { min-height: 150px }
+    .message .button { width: 100% }
+    .plans { width: calc(100% - 20px) }
+    table { --pad: 6px; font-size: 12px; line-height: 18px; overflow-wrap: anywhere }
+    thead th { height: 72px; font-size: clamp(10px, 2.6vw, 13px); padding: 6px 1px }
+    thead th:first-child { width: 35%; padding-left: 6px }
+    thead h2 { font-size: 16px; line-height: 20px }
+    tbody th { text-align: left }
+    tbody td img { width: 17px }
+    tfoot td { padding: 15px 3px 20px }
+    .blue { width: 100%; line-height: 15px; padding: 5px 2px; font-size: 10px }
+    .call { display: none }
+}
+@media (max-width: 375px) {
+    table { min-width: 355px }
+}
+
+/* Plan quote dialog */
+html:has(.quote[open]) { overflow: hidden }
+.quote {
+    width: min(940px, 94vw);
+    max-width: 94vw;
+    max-height: 92vh;
+    max-height: 92dvh;
+    overscroll-behavior: contain;
+    padding: 0;
+    border: 0;
+    border-radius: 16px;
+    color: var(--navy);
+    box-shadow: 0 28px 92px #071b3538;
+}
+.quote::backdrop { background: #10233c88; background: color-mix(in srgb, var(--navy) 54%, transparent); backdrop-filter: blur(3px) }
+.quote .contact { padding: clamp(24px, 4vw, 46px); position: relative; background: white }
+.dismiss { position: absolute; top: 16px; right: 16px; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center }
+.dismiss:hover { background: var(--pale) }
+.quote-brand { display: flex; align-items: center; gap: 7px; font: 600 17px/1.3 Poppins, sans-serif; letter-spacing: -.03em }
+.quote h2 { font: 600 clamp(26px, 3.6vw, 36px)/1.17 Poppins, sans-serif; letter-spacing: -.025em; margin: 21px 0 14px; outline: none }
+.quote h2::after { width: 68px }
+#quote-intro, .quote .receipt { color: #485768; font-size: 15px; max-width: 75ch }
+.quote form { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; font-size: 15px; font-weight: 500 }
+.quote [hidden] { display: none }
+.quote .fields { gap: 18px }
+.quote .contact :is(input:not([type=hidden],[type=checkbox]), textarea, select) {
+    display: block; width: 100%; height: 46px; border: 1px solid #adb9c4;
+    font: 400 16px/1.45 Montserrat, sans-serif; border-radius: 7px;
+    padding: 10px 12px; margin-top: 6px; background: white; color: inherit;
+}
+.quote .message { display: flex; flex-direction: column }
+.quote .message > label:first-child { flex: 1 0 auto }
+.quote .contact textarea { min-height: 132px; height: calc(100% - 37px); margin-bottom: 6px }
+@media (max-width: 700px) {
+    .quote .contact textarea { height: 140px }
+}
+.quote small, #quote-hint { font-size: 13px; font-weight: 400; color: #526170 }
+#quote-hint { line-height: 1.45; margin-bottom: 18px }
+.quote .agreement a { color: var(--link, #16469f); text-underline-offset: 2px }
+.quote .agreement + .agreement { margin-top: 10px }
+.quote .button { margin-top: 22px; min-height: 46px; padding: 0 24px; text-transform: none; font-size: 16px; border-radius: 7px; font-weight: 600; background: var(--action, #b94318); color: var(--action-text, white); box-shadow: none }
+.contact .button:disabled { cursor: wait; transform: none }
+.contact .button:disabled::before {
+    content: ''; width: 1em; height: 1em; margin-right: 4px; border-radius: 50%;
+    border: 2px solid currentColor; border-right-color: transparent;
+    animation: enquiry-spin .75s linear infinite;
+}
+@keyframes enquiry-spin { to { transform: rotate(360deg) } }
+@media (prefers-reduced-motion: reduce) {
+    html:not([data-motion=full]) .contact .button:disabled::before { display: none }
+}
+.contact-confirmation:not([hidden]) {
+    display: flex; align-items: center; gap: 16px; padding: 20px;
+    background: var(--pale); border-left: 4px solid var(--blue); border-radius: 8px;
+}
+.contact-confirmation svg { flex: none }
+.contact-confirmation strong { display: block; color: var(--navy); font-size: 1.125em }
+.contact-confirmation:focus { outline: none }
+.quote [role=alert] { font-size: 14px; margin-top: 14px }
+#offers { scroll-margin-top: 35vh }
+@media (max-width: 700px) {
+    .quote form { grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 18px }
+    .quote .fields { gap: 16px }
+    .quote .contact { padding: 22px 18px 26px }
+    .quote .dismiss { top: 15px; right: 10px }
+    .quote .button { width: 100% }
+}
+
+/* Server and network maintenance */
+.service-copy p { text-align: left; text-wrap: pretty; margin-block: 0 1.25em }
+.service-copy p:last-child { margin-bottom: 0 }
+.plan-note { margin: 0 auto 24px; text-align: center; max-width: 76ch }
+.plan-quote { display: block; color: var(--link, #16469f); margin-top: 6px; font-size: .9em; text-decoration: underline; text-underline-offset: 4px }
+.plan-quote:hover { text-decoration-thickness: 2px }
+.feature-detail { display: block; margin-top: 4px; font-weight: 400; font-size: .93em; line-height: 1.55; color: #435960 }
+.plans strong { font-weight: 600 }
+@media (max-width: 650px) {
+    .plan-note { font-size: 14px; padding-inline: 8px }
+    .plan-quote { font-size: 11px; line-height: 1.45; text-underline-offset: 2px }
+    .plans:has(.plan-note) table { min-width: 355px }
+    .plans:has(.plan-note) .blue { min-height: 48px; font-size: 11px }
+}
+
+/* Reserve space for the fixed help shortcut alongside long paragraphs. */
+@media (min-width: 651px) {
+    .intro > div { padding-right: clamp(0px, 815px - 50vw, 68px) }
+}
+/* Keep the plan names in view, allowing horizontal scrolling on very small screens. */
+@media screen and (min-width: 390px) and (min-height: 480px) {
+    .plans:has(.plan-note) .table-scroll { overflow: clip }
+    .plans:has(.plan-note) thead { position: sticky; top: 0; z-index: 1; background: white; box-shadow: 0 2px 6px #082f3514 }
+}
+
+/* Inventory scope and Microsoft 365 comparisons */
+.service-copy h2, .admin h3, .license-grid h3 { font: 600 clamp(20px, 1.65vw, 25px)/1.35 Poppins, sans-serif }
+.service-copy h2, .admin h3 { margin-bottom: 12px }
+.service-copy h2::after { display: none }
+.intro:has(.service-copy h2) { padding-block: clamp(32px, 4vw, 65px) }
+.scope, .subscriptions { padding-block: clamp(44px, 6vw, 92px) 48px }
+.scope-panel, .license-grid, .admin ul {
+    margin: 36px 0 0; border-radius: 9px; overflow: hidden;
+    box-shadow: 0 3px 20px #082f3517; border: 1px solid #082f3515;
+}
+.scope-panel { border-top: 5px solid var(--orange) }
+.scope dl { margin: 0 }
+.scope dl div { display: grid; grid-template-columns: 32% 1fr; border-bottom: 1px solid #082f351a }
+.scope dt, .scope dd, .scope-footer { margin: 0; padding: 21px clamp(18px, 2.4vw, 36px) }
+.scope dt { background: var(--pale); font-weight: 600; display: flex; align-items: center }
+.scope-footer { display: flex; align-items: center; gap: 20px; justify-content: space-between }
+.scope-footer .button, .license-grid .button { min-height: 46px; padding: 10px 20px; font-size: 14px; text-align: center; line-height: 1.45 }
+.scope-footer .button { flex: none }
+.license-grid { display: grid; overflow: clip; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 1px; background: #dce8e7 }
+.license-grid article {
+    display: grid; grid-row: span calc(5 + var(--feature-count)); grid-template-rows: subgrid; padding: 0 clamp(18px, 1.7vw, 26px) 30px;
+    background: white; border-top: 5px solid var(--blue); font-size: 15px; text-align: center;
+}
+.license-grid article:last-child { border-color: var(--orange) }
+.license-grid h3 {
+    font-size: clamp(19px, 1.58vw, 23px); padding: 18px 0 12px;
+    position: sticky; top: 0; z-index: 1; background: white; border-bottom: 1px solid #082f3520;
+}
+.plan-features {
+    display: grid; grid-row: span var(--feature-count); grid-template-rows: subgrid;
+    margin: 0; padding: 0; list-style: none; scroll-margin-top: 100px;
+}
+.plan-features li {
+    align-content: center; padding: 12px 0; line-height: 1.5; text-wrap: pretty;
+    border-top: 1px solid #082f3526;
+}
+.plan-features li:last-child { border-bottom: 1px solid #082f3526 }
+.plan-features strong { display: block; font-weight: 600; color: var(--link, var(--navy)) }
+.plan-features .unavailable { color: #647a7b }
+.feature-note { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+.suite-name {
+    display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 8px;
+    color: #606766; font: 600 16px/1.3 "Segoe UI", system-ui, sans-serif;
+}
+.suite-name::before {
+    content: ""; width: 18px; height: 18px;
+    background: linear-gradient(white,white) center / 100% 1.5px no-repeat,
+                linear-gradient(white,white) center / 1.5px 100% no-repeat, #767d7c;
+}
+.product-icons {
+    display: flex; flex-wrap: wrap; justify-content: center; row-gap: 14px;
+    margin: 14px auto 0; padding: 0; max-width: 276px; list-style: none;
+    font: 500 12px/1.35 system-ui, sans-serif;
+}
+.product-icons li { flex: 0 0 calc(100% / 3); min-width: 0 }
+.product-icons img { display: block; margin: 0 auto 5px; object-fit: contain }
+.license-grid p { padding: 10px 0 20px }
+.license-grid article div { padding: 17px 0; border-top: 1px solid #082f3520 }
+.license-grid h4 { font-size: 14px; font-weight: 600; color: var(--link, var(--navy)); margin: 0 0 4px }
+.license-grid .button { margin-top: 12px; width: 100% }
+.terms { font-size: 15px; margin: 22px 0 0; max-width: 102ch }
+.admin { padding: 28px 0 42px }
+.admin > div { display: grid; grid-template-columns: 37% 1fr; gap: 5%; align-items: center; margin-top: 34px }
+.admin ul { padding: 24px; margin: 0; list-style: none }
+.admin li { position: relative; padding: 9px 0 9px 30px; font-weight: 500 }
+.admin li::before { content: ''; position: absolute; left: 3px; top: 16px; width: 6px; height: 12px; border: solid var(--blue); border-width: 0 2px 2px 0; transform: rotate(45deg) }
+.admin p + h3 { margin-top: 22px }
+@media (max-width: 1090px) {
+    .license-grid { grid-template-columns: repeat(2, minmax(0,1fr)) }
+    .admin > div { grid-template-columns: 44% 1fr; gap: 24px }
+}
+@media (max-width: 760px) {
+    .scope dl div, .admin > div { display: block }
+    .scope dt { padding-block: 14px }
+    .scope dd { padding-block: 16px }
+    .scope-footer { flex-direction: column; align-items: stretch }
+    .admin ul { margin-bottom: 28px; padding: 14px }
+    .scope, .subscriptions, .admin { padding-block: 40px 22px }
+    .scope-panel, .license-grid, .admin > div { margin-top: 22px }
+}
+@media (max-width: 580px) {
+    .license-grid { grid-template-columns: 1fr }
+    .license-grid article { padding: 0 22px 22px; grid-row: auto; grid-template-rows: auto }
+    .plan-features { display: block; grid-row: auto }
+    .plan-features .unavailable { display: none }
+    .plan-features li { padding: 10px 0 }
+    .license-grid article div { padding-block: 12px }
+}
+
+/* Keep the floating help link clear of the service details on smaller displays. */
+@media (max-width: 1610px) {
+    body:has(.scope, .subscriptions) .call { display: none }
+}
+
+.azure-estimate { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; margin-top: 26px; font-size: 15px }
+.azure-estimate a { display: inline-flex; gap: 9px; align-items: center; color: var(--link, #16469f); font-weight: 600; min-height: 44px }
+.azure-estimate svg { flex: none }
+.azure-estimate a span { text-decoration: underline; text-underline-offset: 4px }
+.azure-estimate a:hover span { text-decoration-thickness: 2px }
