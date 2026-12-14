@@ -77,10 +77,6 @@
     17%, 58% { stroke-dashoffset: 1 }
 }
 .hero.away { --play: paused }
-@media (prefers-reduced-motion: reduce) {
-    .workbench .turbine, .workbench .gauge, .workbench .reverse,
-    .workbench .wrench, .workbench .signals, .workbench .current { animation: none }
-}
 @media (max-width: 970px) {
     .workbench { width: 62%; left: 71% }
 }

@@ -129,11 +129,12 @@ foreach (['reviews', 'faqs'] as $anchor) {
     check(str_contains($about, HOME . '#' . $anchor) && str_contains($homepage, 'id="' . $anchor . '"'), "footer link to $anchor");
 }
 check(substr_count($about, 'href="' . ABOUT . '"') === 2, 'About us navigation');
+check(substr_count($about, 'role="switch"') === 1, 'one motion switch in the shared header');
 check(str_contains($about, 'About ' . COMPANY), 'company name on About us');
 check(!preg_match('/\b(?:ISO|GoIT|Lithuania|Baltics)\b/i', $about), 'unrelated company content');
 preg_match_all('~src="(/assets/[^"]+)"~', $about, $images);
 foreach ($images[1] as $src) {
-    check(is_file(__DIR__ . '/../public' . $src), "missing asset $src");
+    check(is_file(__DIR__ . '/../public' . parse_url($src, PHP_URL_PATH)), "missing asset $src");
 }
 echo "About us content, navigation and images passed.\n";
 

@@ -69,18 +69,6 @@ for (const help of document.querySelectorAll('[data-help]')) {
     });
 }
 
-// Keep explicit motion settings when moving between services.
-const motion = new URLSearchParams(location.search).get('motion');
-if (motion === 'full' || motion === 'system') {
-    for (const link of document.querySelectorAll('.dropdown a, .card, .about-link')) {
-        const url = new URL(link.href);
-        if (!url.search && !url.hash) {
-            url.searchParams.set('motion', motion);
-            link.href = url.href;
-        }
-    }
-}
-
 function bindEnquiry(form, onSuccess) {
     const submit = form.querySelector('[type=submit]');
     const label = submit.textContent;

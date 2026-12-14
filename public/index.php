@@ -47,11 +47,8 @@ if ($isHome) {
         exit;
     }
 }
-// The local PHP preview shows the animation even in reduced-motion browsers.
 $localPreview = PHP_SAPI === 'cli-server'
     && in_array($_SERVER['REMOTE_ADDR'] ?? '', ['127.0.0.1', '::1'], true);
-$fullMotion = ($isHome || $isService || $isAbout)
-    && ($_GET['motion'] ?? ($localPreview ? 'full' : 'system')) === 'full';
 
 [$title, $stylesheet] = match (true) {
     $isPolicy => [POLICIES[$slug][0], 'policies'],
@@ -61,7 +58,7 @@ $fullMotion = ($isHome || $isService || $isAbout)
 };
 ?>
 <!doctype html>
-<html lang="en-US" data-palette="<?= escape(PALETTE) ?>"<?= $fullMotion ? ' data-motion="full"' : '' ?>>
+<html lang="en-US" data-palette="<?= escape(PALETTE) ?>" data-motion="full">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -69,17 +66,19 @@ $fullMotion = ($isHome || $isService || $isAbout)
     <link rel="icon" href="/assets/img/usdigicare.svg">
     <link rel="preload" href="/assets/fonts/montserrat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/poppins-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/assets/site.css">
-    <link rel="stylesheet" href="/assets/<?= $stylesheet ?>.css">
-    <script defer src="/assets/site.js"></script>
+    <!-- Apply the saved motion choice before the first paint. -->
+    <script src="/assets/motion.js"></script>
+    <link rel="stylesheet" href="/assets/site.css?v=2">
+    <link rel="stylesheet" href="/assets/<?= $stylesheet ?>.css?v=2">
+    <script defer src="/assets/site.js?v=2"></script>
     <?php if ($isHome || $isService): ?>
-        <link rel="stylesheet" href="/assets/maintenance-motion.css">
+        <link rel="stylesheet" href="/assets/maintenance-motion.css?v=2">
         <script defer src="/assets/scenes.js"></script>
     <?php endif; ?>
     <?php if ($isHome): ?>
-        <link rel="stylesheet" href="/assets/laptop.css">
-        <link rel="stylesheet" href="/assets/map.css">
-        <script defer src="/assets/review-carousel.js"></script>
+        <link rel="stylesheet" href="/assets/laptop.css?v=2">
+        <link rel="stylesheet" href="/assets/map.css?v=2">
+        <script defer src="/assets/review-carousel.js?v=2"></script>
     <?php endif; ?>
     <link rel="stylesheet" href="/assets/palettes.css">
     <?php Integrations::advertising('head'); ?>

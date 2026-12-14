@@ -16,7 +16,7 @@ Open the [homepage](http://127.0.0.1:8123/), [About us](http://127.0.0.1:8123/en
 
 The homepage has [customer reviews](http://127.0.0.1:8123/#reviews) and [frequently asked questions](http://127.0.0.1:8123/#faqs). Edit the questions in `app/views/faqs.php`.
 
-The carousel shows three cards on wide screens, two on tablets and one on phones. It advances every 5.5 seconds when more cards are available. The local preview and the temporary Hostinger site show seven labeled fictional examples when the approved list is empty. The first approved review replaces the entire sample set. Other domains show only the submission form until reviews are approved. To test reduced motion locally, open `/en/?motion=system#reviews` with reduced motion enabled.
+The carousel shows three cards on wide screens, two on tablets and one on phones. It advances every 5.5 seconds when more cards are available. The local preview and the temporary Hostinger site show seven labeled fictional examples when the approved list is empty. The first approved review replaces the entire sample set. Other domains show only the submission form until reviews are approved. With Motion off, visitors can still browse the cards manually using the arrows and dots.
 
 Review submissions go to `storage/reviews.jsonl`, outside the public directory. The form does not send email or post submissions publicly. Only copy genuine reviews with explicit publication permission (`"publish":true`) to `storage/published-reviews.jsonl`, one complete JSON record per line. Check for personal information before publishing. Retain the original wording, rating and chosen display name. Remove the corresponding line from the published file to take a review down. Keep both files out of version control and preserve them when updating the site.
 
@@ -99,7 +99,7 @@ Run `php tests/check.php` to check menu and card assets, plan data and form vali
 
 [Preview Microsoft 365](http://127.0.0.1:8123/en/services/cloud-services/microsoft-365?motion=full). The four options describe Microsoft subscriptions. The quote concerns independent US Digi Care support. Review the services you offer and verify plan details against [Microsoft’s business plans](https://www.microsoft.com/en-us/microsoft-365/business/microsoft-365-plans-and-pricing) and [Apps for business](https://www.microsoft.com/en-us/microsoft-365/business/microsoft-365-apps-for-business) before publishing. Edit `app/views/microsoft365-plans.php` for descriptions. The optional quote count is stored in `users`.
 
-The title line fills once on service pages and About us. On the local PHP development server, service pages and About us show the full title animation by default. Service illustrations and steps also autoplay. Add `?motion=system` to test the browser’s motion preference locally. Hosted pages follow the browser preference by default. Explicit preview settings carry through direct service links.
+The title line fills once on service pages and About us. Animations default to on, including when a browser requests reduced motion. The header Motion switch stops animations and review autoplay immediately. The site reads the saved choice from `usdigicare-motion` in local storage before rendering each page. If storage is unavailable, the switch still works for the current page. For a single-page preview use `?motion=off`, `?motion=full` or `?motion=system`. Using the switch clears the preview override.
 
 ## Network maintenance
 
@@ -111,7 +111,7 @@ The title line fills once on service pages and About us. On the local PHP develo
 
 ## Maintenance animations
 
-The [computer maintenance page](http://127.0.0.1:8123/en/services/it-infrastructure-support/computer-maintenance) runs a six-second laptop diagnostic and a ten-second sequence across the five service steps. Both illustrations pause offscreen and stay still when following a reduced-motion preference. The [full-motion preview](http://127.0.0.1:8123/en/services/it-infrastructure-support/computer-maintenance?motion=full) plays both loops for that page visit regardless of device preference.
+The [computer maintenance page](http://127.0.0.1:8123/en/services/it-infrastructure-support/computer-maintenance) runs a six-second laptop diagnostic and a ten-second sequence across the five service steps. Both illustrations pause offscreen and stay still when Motion is off. The [full-motion preview](http://127.0.0.1:8123/en/services/it-infrastructure-support/computer-maintenance?motion=full) plays both loops for that page visit regardless of device preference.
 
 Edit [diagnostic.php](app/views/diagnostic.php) and [process-icon.php](app/views/process-icon.php) for the artwork and [maintenance-motion.css](public/assets/maintenance-motion.css) for timing.
 
@@ -119,7 +119,7 @@ Edit [diagnostic.php](app/views/diagnostic.php) and [process-icon.php](app/views
 
 The laptop, tools and screen are drawn in [app/views/laptop.php](app/views/laptop.php). The keyboard and internal components use a shared coordinate system. Change the colours or the 12-second cycle in [laptop.css](public/assets/laptop.css).
 
-The diagnostic starts automatically without playback controls. [scenes.js](public/assets/scenes.js) pauses it when the hero leaves the viewport and resumes it on return. Reduced motion keeps the diagnostic running with less background movement. Playback needs no MP4 files, external libraries or network services.
+The diagnostic starts automatically when Motion is on. [scenes.js](public/assets/scenes.js) pauses it when the hero leaves the viewport and resumes it on return. Playback needs no MP4 files, external libraries or network services.
 
 The US and Canada map uses local SVG artwork. Edit city coordinates, labels and routes in [map.php](app/views/map.php) and movement in [map.css](public/assets/map.css). Signals and markers are illustrative. Verify service coverage before publishing. Both animations start automatically and pause offscreen.
 
@@ -142,7 +142,7 @@ For privacy scope and handling, see the [Texas Attorney General](https://www.tex
 
 ## About US Digi Care
 
-Edit [about.php](app/views/about.php) for the story and four reasons to choose US Digi Care. [about.css](public/assets/about.css) controls the layout. The workbench scene is illustrative. The animated shield in [support-stack.svg](public/assets/img/support-stack.svg) respects reduced motion. Before publishing, verify that the approval, scheduling and follow-up practices described match the way your team operates.
+Edit [about.php](app/views/about.php) for the story and four reasons to choose US Digi Care. [about.css](public/assets/about.css) controls the layout. The workbench scene is illustrative. The animated shield in [support-stack.svg](public/assets/img/support-stack.svg) follows the Motion switch. Before publishing, verify that the approval, scheduling and follow-up practices described match the way your team operates.
 
 ## Temporary Hostinger deployment
 
