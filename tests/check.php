@@ -58,15 +58,21 @@ foreach ([['rating' => '6'], ['rating' => '0'], ['rating' => []], ['review' => '
     check(reviewError(reviewFields($bad + $sample)) !== '', 'invalid review rejected');
 }
 $reviews = [];
-foreach ([false, true] as $localPreview) {
+foreach ([
+    ['www.example.org', false, false],
+    ['127.0.0.1:8123', true, true],
+    ['velvety-darkgray-fish-49.hostingersite.com', false, true],
+] as [$host, $localPreview, $showSamples]) {
+    $_SERVER['HTTP_HOST'] = $host;
     ob_start();
     require APP . '/views/reviews.php';
     $emptyReviews = ob_get_clean();
-    check(str_contains($emptyReviews, 'ratings are fictional') === $localPreview, 'local preview disclosure');
-    check(str_contains($emptyReviews, 'Nina R.') === $localPreview, 'demo names only in local preview');
-    check(substr_count($emptyReviews, '<blockquote>') === ($localPreview ? 7 : 0), 'local-only sample quotations');
+    check(str_contains($emptyReviews, 'Sample reviews') === $showSamples, "sample heading on $host");
+    check(str_contains($emptyReviews, 'fictional names, ratings and reviews') === $showSamples, "sample disclosure on $host");
+    check(substr_count($emptyReviews, '<blockquote>') === ($showSamples ? 7 : 0), "sample count on $host");
+    check(substr_count($emptyReviews, '· Sample</small>') === ($showSamples ? 7 : 0), "individual sample labels on $host");
     check(!str_contains($emptyReviews, 'Review prompt'), 'no review prompts');
-    check(str_contains($emptyReviews, 'class="review-track"') === $localPreview, 'no public placeholder carousel');
+    check(str_contains($emptyReviews, 'class="review-track"') === $showSamples, "carousel on $host");
     check(substr_count($emptyReviews, 'id="reviews-title"') === 1, 'unique review heading');
 }
 $reviews = [$reviewForm];
@@ -74,7 +80,7 @@ ob_start();
 require APP . '/views/reviews.php';
 require APP . '/views/faqs.php';
 $extras = ob_get_clean();
-check(!str_contains($extras, 'Nina R.') && !str_contains($extras, 'ratings are fictional') && substr_count($extras, 'class="review-card"') === 1, 'approved reviews replace examples');
+check(!str_contains($extras, 'Nina R.') && !str_contains($extras, 'fictional names') && str_contains($extras, 'Customer reviews') && substr_count($extras, 'class="review-card"') === 1, 'approved reviews replace examples');
 check(str_contains($extras, 'id="write-review"') && str_contains($extras, 'href="#write-review"'), 'review form destination');
 check(!str_contains($extras, '<script>') && !str_contains($extras, '<input>'), 'review text escaped');
 check(substr_count($extras, 'type="radio"') === 5 && str_contains($extras, '3 out of 5 stars'), 'rating controls and display');
