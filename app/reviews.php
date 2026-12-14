@@ -73,7 +73,7 @@ function handleReview(): array
             $_SESSION['last_review'] = time();
             $_SESSION['review_received'] = true;
             unset($_SESSION['review_token']);
-            header('Location: ' . HOME . '#reviews', true, 303);
+            header('Location: ' . HOME . '#write-review', true, 303);
             exit;
         }
         http_response_code(503);

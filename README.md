@@ -16,6 +16,8 @@ Open the [homepage](http://127.0.0.1:8123/), [About us](http://127.0.0.1:8123/en
 
 The homepage has [customer reviews](http://127.0.0.1:8123/#reviews) and [frequently asked questions](http://127.0.0.1:8123/#faqs). Edit the questions in `app/views/faqs.php`.
 
+The carousel shows three cards on wide screens, two on tablets and one on phones. It advances every 5.5 seconds when more cards are available. The local PHP preview shows labeled writing prompts and sample ratings only when the approved list is empty. On a hosted site with no published reviews, only the submission form appears. To test reduced motion locally, open `/en/?motion=system#reviews` with reduced motion enabled.
+
 Review submissions go to `storage/reviews.jsonl`, outside the public directory. The form does not send email or post submissions publicly. Only copy genuine reviews with explicit publication permission (`"publish":true`) to `storage/published-reviews.jsonl`, one complete JSON record per line. Check for personal information before publishing. Retain the original wording, rating and chosen display name. Remove the corresponding line from the published file to take a review down. Keep both files out of version control and preserve them when updating the site.
 
 ## Color preview

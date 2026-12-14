@@ -42,7 +42,7 @@ if ($isHome) {
 // The local PHP preview shows the animation even in reduced-motion browsers.
 $localPreview = PHP_SAPI === 'cli-server'
     && in_array($_SERVER['REMOTE_ADDR'] ?? '', ['127.0.0.1', '::1'], true);
-$fullMotion = ($isService || $isAbout)
+$fullMotion = ($isHome || $isService || $isAbout)
     && ($_GET['motion'] ?? ($localPreview ? 'full' : 'system')) === 'full';
 
 [$title, $stylesheet] = match (true) {
@@ -71,6 +71,7 @@ $fullMotion = ($isService || $isAbout)
     <?php if ($isHome): ?>
         <link rel="stylesheet" href="/assets/laptop.css">
         <link rel="stylesheet" href="/assets/map.css">
+        <script defer src="/assets/review-carousel.js"></script>
     <?php endif; ?>
     <link rel="stylesheet" href="/assets/palettes.css">
     <?php Integrations::advertising('head'); ?>

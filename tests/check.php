@@ -57,11 +57,22 @@ check(reviewFields(['publish' => 'yes'])['publish'], 'publication opt-in');
 foreach ([['rating' => '6'], ['rating' => '0'], ['rating' => []], ['review' => ' '], ['review' => str_repeat('x', 1501)], ['name' => str_repeat('x', 61)]] as $bad) {
     check(reviewError(reviewFields($bad + $sample)) !== '', 'invalid review rejected');
 }
+$reviews = [];
+foreach ([false, true] as $localPreview) {
+    ob_start();
+    require APP . '/views/reviews.php';
+    $emptyReviews = ob_get_clean();
+    check(str_contains($emptyReviews, 'Sample ratings') === $localPreview, 'local-only preview prompts');
+    check(str_contains($emptyReviews, 'class="review-track"') === $localPreview, 'no public placeholder carousel');
+    check(substr_count($emptyReviews, 'id="reviews-title"') === 1, 'unique review heading');
+}
 $reviews = [$reviewForm];
 ob_start();
 require APP . '/views/reviews.php';
 require APP . '/views/faqs.php';
 $extras = ob_get_clean();
+check(!str_contains($extras, 'Sample ratings') && substr_count($extras, 'class="review-card"') === 1, 'approved reviews replace examples');
+check(str_contains($extras, 'id="write-review"') && str_contains($extras, 'href="#write-review"'), 'review form destination');
 check(!str_contains($extras, '<script>') && !str_contains($extras, '<input>'), 'review text escaped');
 check(substr_count($extras, 'type="radio"') === 5 && str_contains($extras, '3 out of 5 stars'), 'rating controls and display');
 check(substr_count($extras, '<summary>') === 7, 'FAQ disclosure controls');

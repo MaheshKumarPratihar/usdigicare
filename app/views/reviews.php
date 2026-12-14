@@ -1,7 +1,12 @@
 <section id="reviews" aria-labelledby="reviews-title">
-    <div class="wrap home-split">
+    <?php require APP . '/views/review-carousel.php'; ?>
+    <div class="wrap home-split" id="write-review">
         <div class="review-intro">
-            <h2 id="reviews-title">Customer reviews</h2>
+            <?php if ($slides): ?>
+                <h2>Share your experience</h2>
+            <?php else: ?>
+                <h2 id="reviews-title">Customer reviews</h2>
+            <?php endif; ?>
             <p>How did your support visit go? Tell us what we helped with, what changed and what we could do better.</p>
             <svg class="review-art" viewBox="0 0 220 132" fill="none" aria-hidden="true">
                 <path d="M92 49h99a15 15 0 0 1 15 15v31a15 15 0 0 1-15 15h-9v17l-26-17H92a15 15 0 0 1-15-15V64a15 15 0 0 1 15-15Z" fill="var(--orange)"/>
@@ -14,7 +19,7 @@
             <?php if ($reviewForm['success']): ?>
                 <p role="status"><strong>Thank you for sharing your experience.</strong> We’ve received your feedback. We’ll only publish a review with your permission.</p>
             <?php else: ?>
-                <form action="<?= HOME ?>#reviews" method="post">
+                <form action="<?= HOME ?>#write-review" method="post">
                     <input type="hidden" name="token" value="<?= escape($reviewForm['token']) ?>">
                     <?php if ($reviewForm['error']): ?>
                         <p role="alert"><?= escape($reviewForm['error']) ?></p>
@@ -50,16 +55,5 @@
                 </form>
             <?php endif; ?>
         </div>
-        <?php if ($reviews): ?>
-            <div class="published-reviews">
-                <?php foreach ($reviews as $entry): ?>
-                    <figure>
-                        <span role="img" aria-label="<?= (int) $entry['rating'] ?> out of 5 stars"><?= str_repeat('★', (int) $entry['rating']) . str_repeat('☆', 5 - (int) $entry['rating']) ?></span>
-                        <blockquote><?= escape($entry['review']) ?></blockquote>
-                        <figcaption><?= escape($entry['name'] ?: 'Anonymous') ?></figcaption>
-                    </figure>
-                <?php endforeach; ?>
-            </div>
-        <?php endif; ?>
     </div>
 </section>
