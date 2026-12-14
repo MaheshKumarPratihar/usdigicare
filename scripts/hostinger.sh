@@ -27,11 +27,11 @@ if [[ $(git ls-remote origin refs/heads/main | cut -f1) != "$source_commit" ]]; 
     echo "A newer main commit is available. Skipping this deployment."
     exit 0
 fi
-parent=()
+set --
 if [[ -n $(git ls-remote origin refs/heads/hostinger) ]]; then
     git fetch --no-tags origin refs/heads/hostinger
     previous=$(git rev-parse FETCH_HEAD)
-    parent=(-p "$previous")
+    set -- -p "$previous"
 fi
 export GIT_INDEX_FILE="$stage/index"
 git --work-tree="$root" add --force --all
@@ -40,5 +40,5 @@ if [[ -n ${previous:-} && $tree == "$(git rev-parse "$previous^{tree}")" ]]; the
     echo "The website is already up to date."
     exit 0
 fi
-commit=$(git commit-tree "$tree" "${parent[@]}" -m "Publish US Digi Care $source_commit")
+commit=$(git commit-tree "$tree" "$@" -m "Publish US Digi Care $source_commit")
 git push origin "$commit:refs/heads/hostinger"
