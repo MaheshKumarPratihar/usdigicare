@@ -62,7 +62,10 @@ foreach ([false, true] as $localPreview) {
     ob_start();
     require APP . '/views/reviews.php';
     $emptyReviews = ob_get_clean();
-    check(str_contains($emptyReviews, 'Sample ratings') === $localPreview, 'local-only preview prompts');
+    check(str_contains($emptyReviews, 'ratings are fictional') === $localPreview, 'local preview disclosure');
+    check(str_contains($emptyReviews, 'Nina R.') === $localPreview, 'demo names only in local preview');
+    check(substr_count($emptyReviews, '<blockquote>') === ($localPreview ? 7 : 0), 'local-only sample quotations');
+    check(!str_contains($emptyReviews, 'Review prompt'), 'no review prompts');
     check(str_contains($emptyReviews, 'class="review-track"') === $localPreview, 'no public placeholder carousel');
     check(substr_count($emptyReviews, 'id="reviews-title"') === 1, 'unique review heading');
 }
@@ -71,7 +74,7 @@ ob_start();
 require APP . '/views/reviews.php';
 require APP . '/views/faqs.php';
 $extras = ob_get_clean();
-check(!str_contains($extras, 'Sample ratings') && substr_count($extras, 'class="review-card"') === 1, 'approved reviews replace examples');
+check(!str_contains($extras, 'Nina R.') && !str_contains($extras, 'ratings are fictional') && substr_count($extras, 'class="review-card"') === 1, 'approved reviews replace examples');
 check(str_contains($extras, 'id="write-review"') && str_contains($extras, 'href="#write-review"'), 'review form destination');
 check(!str_contains($extras, '<script>') && !str_contains($extras, '<input>'), 'review text escaped');
 check(substr_count($extras, 'type="radio"') === 5 && str_contains($extras, '3 out of 5 stars'), 'rating controls and display');

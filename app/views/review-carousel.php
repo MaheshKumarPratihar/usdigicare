@@ -1,27 +1,45 @@
 <?php
-// Preview the layout with writing prompts, never with feedback from the private inbox.
-$illustration = !$reviews && !empty($localPreview);
+// Keep fictional layout examples separate from published customer submissions.
+$demo = !$reviews && !empty($localPreview);
 $slides = $reviews;
-if ($illustration) {
-    $prompts = [
-        ['Computer maintenance', 'When you sat down at your desk the next morning, how long did it take to start your computer and open the apps you use every day?'],
-        ['Remote support', 'Before the technician connected, did you know what they could see and how to end the session? What made you feel comfortable or unsure?'],
-        ['Network maintenance', 'Think about your last video call in the room where the Wi-Fi used to drop. How did the connection hold up?'],
-        ['Microsoft 365', 'On your first day after the move, could you find your old messages, shared calendars and team files? What took a little getting used to?'],
-        ['Server maintenance', 'How did the timing of the server update work for your team? Was there anything you wish you’d known before the restart?'],
-        ['Backup support', 'If you needed to get a missing file back tomorrow, would you know where to start? Which part of the walkthrough helped most?'],
-        ['IT inventory', 'What did you learn about the devices your team uses? Did the report help you decide what to keep, repair or replace?'],
+if ($demo) {
+    $slides = [
+        [
+            'name' => 'Nina R.', 'rating' => 5, 'service' => 'Computer maintenance',
+            'review' => 'I used to turn on my laptop and go make coffee while it started up. Now I can open my email before the coffee’s ready. They also showed me which apps were slowing it down.',
+        ],
+        [
+            'name' => 'Marcus L.', 'rating' => 5, 'service' => 'Remote support',
+            'review' => 'I was nervous about sharing my screen. The technician waited while I closed a few files, then talked me through the fix. I did most of the clicking myself.',
+        ],
+        [
+            'name' => 'Elena M.', 'rating' => 4, 'service' => 'Network maintenance',
+            'review' => 'Our video calls kept freezing in the back conference room. It took a second visit to sort it out, but we finally got through our Monday meeting without moving everyone into the hallway.',
+        ],
+        [
+            'name' => 'Devon T.', 'rating' => 5, 'service' => 'Microsoft 365',
+            'review' => 'My biggest worry was losing years of old email when we switched over. They had me look up an invoice from 2019 and check the shared calendar before we wrapped up.',
+        ],
+        [
+            'name' => 'Priya S.', 'rating' => 5, 'service' => 'Server maintenance',
+            'review' => 'We do payroll on Thursdays, so I asked them to wait until Friday to restart the server. They called me afterward and stayed on the line while I opened the files we use every week.',
+        ],
+        [
+            'name' => 'Owen B.', 'rating' => 4, 'service' => 'Backup support',
+            'review' => 'I knew we had backups. I just had no idea how to get a file back. We restored a copy of a spreadsheet together, and I’ve kept the instructions next to my desk.',
+        ],
+        [
+            'name' => 'Leah K.', 'rating' => 5, 'service' => 'IT inventory',
+            'review' => 'We had three laptops in a cupboard and nobody could remember why. The inventory helped us figure out which two we could set up for new hires and which one had a bad drive.',
+        ],
     ];
-    foreach ($prompts as $i => [$label, $prompt]) {
-        $slides[] = ['name' => $label, 'review' => $prompt, 'rating' => $i % 3 === 1 ? 4 : 5];
-    }
 }
 ?>
 <?php if ($slides): ?>
     <div class="review-carousel wrap" role="group" aria-roledescription="carousel" aria-labelledby="reviews-title">
         <h2 id="reviews-title">Customer reviews</h2>
-        <?php if ($illustration): ?>
-            <p class="review-caption">Local preview · Sample ratings and writing prompts only</p>
+        <?php if ($demo): ?>
+            <p class="review-caption">Design preview · These reviews, names and ratings are fictional.</p>
         <?php else: ?>
             <p class="review-caption">Customers share their experiences with <?= escape(COMPANY) ?>.</p>
         <?php endif; ?>
@@ -36,14 +54,13 @@ if ($illustration) {
             ?>
                 <figure class="review-card" aria-label="<?= $index + 1 ?> of <?= count($slides) ?>">
                     <span class="review-stars" role="img" aria-label="<?= $rating ?> out of 5 stars"><?= str_repeat('★', $rating) . str_repeat('☆', 5 - $rating) ?></span>
-                    <?php if ($illustration): ?>
-                        <p><?= escape($entry['review']) ?></p>
-                    <?php else: ?>
-                        <blockquote>“<?= escape($entry['review']) ?>”</blockquote>
-                    <?php endif; ?>
+                    <blockquote>“<?= escape($entry['review']) ?>”</blockquote>
                     <figcaption>
                         <span class="review-avatar" aria-hidden="true"><?= escape($initials) ?></span>
-                        <span><?= escape($name) ?><?php if ($illustration): ?><small>Review prompt</small><?php endif; ?></span>
+                        <span>
+                            <?= escape($name) ?>
+                            <?php if ($demo): ?><small><?= escape($entry['service']) ?></small><?php endif; ?>
+                        </span>
                     </figcaption>
                 </figure>
             <?php endforeach; ?>

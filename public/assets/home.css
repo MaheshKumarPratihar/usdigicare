@@ -155,7 +155,7 @@
 .review-carousel h2::after { margin: 16px auto 20px }
 .review-caption { margin: 0 auto 24px; color: #42636a; font-size: 15px; text-wrap: balance }
 .review-track {
-    --gap: 22px;
+    --gap: 22px; justify-content: safe center;
     display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 2 * var(--gap)) / 3);
     gap: var(--gap); padding-block: 10px 24px;
     overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
@@ -169,7 +169,7 @@
     overflow-wrap: anywhere; box-shadow: 0 5px 12px #052d330b;
 }
 .review-stars { color: #ee9200; font-size: 23px; letter-spacing: 3px; line-height: 1.2 }
-.review-card :is(p, blockquote) {
+.review-card blockquote {
     margin: 18px 0 26px; font-size: 16px; line-height: 1.7; white-space: pre-line;
     max-height: 13.6em; overflow-y: auto;
 }
