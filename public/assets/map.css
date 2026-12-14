@@ -1,0 +1,47 @@
+.support-map {
+    width: 96%;
+    max-width: 555px;
+    justify-self: center;
+    font-size: 23px;
+    font-weight: 600;
+    fill: #173a7d;
+}
+.support-map image { filter: drop-shadow(0 10px 12px #164fbd21) }
+.support-map .country {
+    font: 600 25px Poppins, sans-serif;
+    fill: white;
+    letter-spacing: 4px;
+    text-anchor: middle;
+}
+.support-map .city {
+    paint-order: stroke;
+    stroke: white;
+    stroke-width: 7;
+    stroke-linejoin: round;
+}
+.support-map .connections { stroke: #b4eaff99; stroke-width: 2 }
+.support-map .packet {
+    stroke: white;
+    stroke-width: 4.5;
+    stroke-dasharray: 7 110;
+    animation: transmit 3.4s linear infinite;
+}
+.support-map .ping {
+    fill: #ff9350;
+    stroke: #ff8047;
+    stroke-width: 1;
+    animation: broadcast 2.8s ease-out infinite;
+}
+@keyframes transmit {
+    from { stroke-dashoffset: 8 }
+    to { stroke-dashoffset: -109 }
+}
+@keyframes broadcast {
+    from { transform: scale(1); opacity: .8 }
+    to { transform: scale(3.2); opacity: 0 }
+}
+.support-map.away :is(.packet, .ping) { animation-play-state: paused }
+@media (prefers-reduced-motion: reduce) {
+    .support-map .ping { animation: none; opacity: .4 }
+    .support-map .packet { animation-duration: 7s }
+}

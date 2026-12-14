@@ -1,0 +1,52 @@
+[data-palette=gulf] {
+    --navy: #082f35;
+    --blue: #006f70;
+    --orange: #ffb46b;
+    --card-accent: #bb4811;
+    --pale: #eff8f6;
+    --glow: #5ce3ca;
+    --rotate: -48deg;
+}
+[data-palette=plum] {
+    --navy: #291637;
+    --blue: #6b3891;
+    --orange: #ff9689;
+    --card-accent: #b03942;
+    --pale: #f9f4fb;
+    --glow: #d3a8ff;
+    --rotate: 53deg;
+}
+[data-palette=midnight] {
+    --navy: #101e33;
+    --blue: #285276;
+    --orange: #c0ef62;
+    --card-accent: #487209;
+    --pale: #f0f5f8;
+    --glow: #c0ef62;
+    --rotate: -14deg;
+}
+@media screen {
+    :root:is([data-palette=gulf],[data-palette=plum],[data-palette=midnight]) {
+        --action: var(--orange);
+        --action-text: var(--navy);
+        --link: var(--blue);
+        --band: linear-gradient(110deg, var(--navy), var(--blue));
+        & body, & header .brand, & .story-lead p, & .policy-text :is(h2,strong,p:first-child) { color: var(--navy) }
+        & :is(.top,.page-title,.policy-heading,.about-heading,.call,.button.blue) { background: var(--band) }
+        & .hero { background: radial-gradient(ellipse at 74% 52%, var(--blue), var(--navy) 66%) }
+        & .hero h1 span { color: var(--glow) }
+        & :is(.crumbs, .crumbs span, .policy-heading nav, .policy-heading p, .about-heading) { color: #ffffffdf }
+        & :is(.about-heading,.policy-heading) nav span { color: var(--orange) }
+        & :is(.services,.reasons) { background: var(--blue) }
+        & .reason { background: color-mix(in srgb, var(--navy) 65%, var(--blue)) }
+        & .reason svg { stroke: var(--orange) }
+        & .button { box-shadow: 0 2px 6px #0002 }
+        & .button:not(.blue) { background: var(--action); color: var(--action-text) }
+        & .help img { filter: brightness(.15) }
+        & :is(.agreement a,.about-copy a,.policy-text a,.policy-nav a:hover,.policy-nav a[aria-current],.contact [role=status]) { color: var(--link) }
+        & .policy-nav a[aria-current] { background: var(--pale) }
+        & :is(.brand img,.quote-brand img,.workbench,.support-map,.reasons-art img,td img[src$="check-blue.svg"]) { filter: hue-rotate(var(--rotate)) }
+        & .contact em { color: #ae3445 }
+        & .contact :focus-visible { outline-color: var(--blue) }
+    }
+}

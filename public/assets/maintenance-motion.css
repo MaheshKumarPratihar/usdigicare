@@ -1,0 +1,204 @@
+/* One pass scans the display, fills the meters and confirms the result. */
+.diagnostic { --scan: 6s; --play: running }
+.diagnostic .meter { stroke-dasharray: 76 100 }
+.diagnostic .sweep { opacity: 0 }
+.diagnostic .trace, .diagnostic .packets { stroke-dasharray: 4 96 }
+.diagnostic .type-key { fill: var(--orange); opacity: 0 }
+:root[data-palette=plum] .diagnostic { filter: hue-rotate(102deg) }
+:root[data-palette=classic] .diagnostic { filter: hue-rotate(48deg) }
+:root[data-palette=midnight] .diagnostic { filter: hue-rotate(34deg) }
+@keyframes sweep-screen {
+    0% { transform: translateY(-20px); opacity: 0 }
+    5%, 53% { opacity: 1 }
+    60%, 100% { transform: translateY(107px); opacity: 0 }
+}
+@keyframes progress {
+    0%, 96%, 100% { stroke-dashoffset: 100 }
+    65%, 86% { stroke-dashoffset: 0 }
+}
+@keyframes verify {
+    0%, 56%, 100% { stroke-dashoffset: 1 }
+    68%, 91% { stroke-dashoffset: 0 }
+}
+@keyframes bars {
+    0%, 100% { stroke-dashoffset: .85 }
+    24% { stroke-dashoffset: .53 }
+    55%, 88% { stroke-dashoffset: 0 }
+}
+@keyframes stream { to { stroke-dashoffset: -100 } }
+@keyframes float-module { 50% { transform: translateY(-9px) } }
+@keyframes turn-gear { to { transform: rotate(360deg) } }
+@keyframes up-arrow { 50% { transform: translateY(-5px) } }
+@keyframes press-key { 0%, 32%, 100% { opacity: 0 } 12%, 20% { opacity: 1 } }
+
+/* The active step hands off to the next icon during the last half-second of its turn. */
+.process ol { --play: running; --cycle: 10s }
+.process li { --delay: calc(var(--step) * var(--cycle) / 5) }
+@keyframes step-focus {
+    0%, 18%, 100% { box-shadow: 0 0 0 0 transparent; background-color: transparent }
+    3%, 14% { box-shadow: 0 0 0 5px #ffffff, 0 0 0 7px var(--blue); background-color: white }
+}
+@keyframes handoff {
+    0%, 14%, 20%, 100% { opacity: 0 }
+    15%, 19% { opacity: 1 }
+    14% { left: var(--diameter) }
+    20% { left: 100% }
+}
+@keyframes handoff-down {
+    0%, 14%, 20%, 100% { opacity: 0 }
+    15%, 19% { opacity: 1 }
+    14% { top: 100% }
+    20% { top: calc(100% + 24px) }
+}
+@keyframes inspect {
+    0%, 16%, 100% { transform: translate(0,0) }
+    5% { transform: translate(10px,-9px) }
+    11% { transform: translate(13px,3px) }
+}
+@keyframes approve {
+    0%, 17%, 100% { transform: scale(1) }
+    4% { transform: scale(.8) }
+    9% { transform: scale(1.18) }
+}
+@keyframes sign {
+    0%, 3% { stroke-dashoffset: 1 }
+    13%, 100% { stroke-dashoffset: 0 }
+}
+@keyframes reply {
+    0%, 16%, 100% { transform: translateY(0) }
+    4%, 12% { transform: translateY(-5px) }
+    8% { transform: translateY(2px) }
+}
+@keyframes pen-stroke {
+    0%, 16%, 100% { transform: translate(0,0) }
+    3% { transform: translate(-28px,1px) }
+    6% { transform: translate(-21px,-8px) }
+    8% { transform: translate(-17px,2px) }
+    10% { transform: translate(-10px,-4px) }
+    13% { transform: translate(0,-1px) }
+}
+@keyframes handshake {
+    0%, 16%, 100% { transform: translateY(0) }
+    4%, 11% { transform: translateY(-5px) }
+    8%, 14% { transform: translateY(4px) }
+}
+@keyframes celebrate {
+    0%, 6%, 19%, 100% { opacity: 0 }
+    10%, 16% { opacity: 1 }
+}
+@media screen {
+    .diagnostic.away, .process ol.away { --play: paused }
+    .diagnostic .sweep { animation: sweep-screen var(--scan) linear infinite }
+    .diagnostic .scan-ring, .diagnostic .meter { stroke-dasharray: 100; animation: progress var(--scan) infinite }
+    .diagnostic .verified { stroke-dasharray: 1; animation: verify var(--scan) infinite }
+    .diagnostic .load { stroke-dasharray: 1; animation: bars var(--scan) infinite }
+    .diagnostic .trace { animation: stream 3s linear infinite }
+    .diagnostic .packets { stroke-dasharray: 1 24; animation: stream 9s linear infinite }
+    .diagnostic .float { animation: float-module 3.8s ease-in-out infinite }
+    .diagnostic .float.chip { animation-delay: -1.9s }
+    .diagnostic .gear { animation: turn-gear 9s linear infinite }
+    .diagnostic .upload { animation: up-arrow 1.9s ease-in-out infinite }
+    .diagnostic .type-key { animation: press-key 1.8s infinite }
+    .diagnostic .type-key:nth-last-child(2) { animation-delay: .6s }
+    .diagnostic .type-key:last-child { animation-delay: 1.2s }
+    .process .step-art { animation-name: step-focus }
+    .process .search-lens { animation-name: inspect }
+    .process .approval { animation-name: approve; transform-origin: 59px 59px }
+    .process .write { animation-name: sign; stroke-dasharray: 1 }
+    .process .conversation { animation-name: reply }
+    .process .pen { animation-name: pen-stroke }
+    .process .shake { animation-name: handshake }
+    .process .rays { animation-name: celebrate; opacity: 0 }
+    .process li:not(:last-child)::after { animation-name: handoff }
+    .process .step-art, .process svg :is(g,path), .process li:not(:last-child)::after {
+        animation-duration: var(--cycle);
+        animation-delay: var(--delay);
+        animation-iteration-count: infinite;
+        animation-play-state: var(--play);
+    }
+    .diagnostic:is(.away) :is(use,g,circle,path) { animation-play-state: paused }
+}
+@media screen and (max-width: 650px) {
+    .process li:not(:last-child)::after { animation-name: handoff-down }
+}
+
+/* Full-motion previews include the local PHP development server. */
+@media (prefers-reduced-motion: reduce) {
+    html:not([data-motion=full]) :is(.diagnostic, .process) *,
+    html:not([data-motion=full]) .process li:not(:last-child)::after {
+        animation: none;
+    }
+    html:not([data-motion=full]) .diagnostic .meter { stroke-dasharray: 76 100 }
+    html:not([data-motion=full]) .process .rays { opacity: 1 }
+}
+
+.server-scene .bay-light { opacity: 0 }
+@keyframes check-bay {
+    0%, 22%, 100% { opacity: 0 }
+    5%, 15% { opacity: 1 }
+}
+@media screen {
+    .server-scene .bay-light {
+        animation: check-bay var(--scan) calc(var(--bay) * .65s) infinite;
+        animation-play-state: var(--play);
+    }
+}
+
+/* Wireless signal, traffic and switch activity use independent rhythms. */
+@keyframes radio-wave {
+    0%, 62%, 100% { opacity: .25 }
+    19%, 40% { opacity: 1 }
+}
+@keyframes port-activity {
+    0%, 38%, 66%, 100% { opacity: .3 }
+    12%, 23%, 51% { opacity: 1 }
+}
+@keyframes network-ping {
+    from { transform: scale(.65); opacity: 1 }
+    to { transform: scale(1.75); opacity: 0 }
+}
+@media screen {
+    .network-scene .radio { animation: radio-wave 2.7s ease-in-out infinite }
+    .network-scene .radio:nth-of-type(2) { animation-delay: .32s }
+    .network-scene .radio:nth-of-type(3) { animation-delay: .64s }
+    .network-scene .port-light { animation: port-activity 2.8s calc(var(--port) * -.4s) infinite }
+    .network-scene .net-ping { transform-origin: 0 -78px; animation: network-ping 2.7s ease-out infinite }
+    .network-scene .reverse { animation-direction: reverse; animation-duration: 6s }
+}
+
+@keyframes mark-asset {
+    0%, 12%, 94%, 100% { stroke-dashoffset: 1 }
+    19%, 83% { stroke-dashoffset: 0 }
+}
+@keyframes inspect-register {
+    0%, 100% { transform: translate(-10px, -62px) }
+    34% { transform: translate(-42px, -18px) }
+    68%, 78% { transform: translate(-24px, 42px) }
+}
+@keyframes transfer-item {
+    0%, 100% { transform: translate(0,0) }
+    45%, 60% { transform: translate(0,-27px) }
+}
+@media screen {
+    .diagnostic .asset-lens { animation: inspect-register 6s ease-in-out infinite }
+    .diagnostic .asset-check { stroke-dasharray: 1; animation: mark-asset 6s calc(var(--row) * .85s) both infinite }
+    .diagnostic .sync-ring { animation: turn-gear 6s linear infinite }
+    .diagnostic .mail-rise, .diagnostic .file-rise { animation: transfer-item 4s ease-in-out infinite }
+    .diagnostic .file-rise { animation-delay: -2s }
+}
+
+/* A virtual machine rises from the platform into the cloud. */
+@keyframes az-transfer {
+    0%, 12%, 100% { transform: translateY(0); opacity: 1 }
+    55%, 68% { transform: translateY(-102px) scale(.3); opacity: 0 }
+    69%, 75% { transform: translateY(20px) scale(.35); opacity: 0 }
+}
+@keyframes az-wave {
+    from { transform: scale(.4); opacity: 1 }
+    to { transform: scale(1.55); opacity: 0 }
+}
+@media screen {
+    .azure-scene .az-transfer { animation: az-transfer 4.8s ease-in-out infinite }
+    .azure-scene .az-wave { transform-origin: 273px 248px; animation: az-wave 2.4s ease-out infinite; animation-play-state: var(--play) }
+    .azure-scene .az-led { animation: port-activity 2.4s calc(var(--row) * -.5s) infinite }
+}

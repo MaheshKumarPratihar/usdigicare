@@ -1,0 +1,50 @@
+.policy-heading {
+    background: linear-gradient(110deg, #151d39, #164799);
+    color: white;
+    padding: 38px 0 42px;
+}
+.policy-heading .wrap, .policy-layout { max-width: 1150px }
+.policy-heading nav, .policy-heading p { color: #d6e5ff; font-size: 14px }
+.policy-heading nav span { margin-inline: 8px; color: #ff9768 }
+.policy-heading nav a:hover { text-decoration: underline }
+.policy-heading h1 { margin: 14px 0 8px; font-size: clamp(32px, 4vw, 52px); line-height: 1.18; letter-spacing: -.025em }
+.policy-layout {
+    display: grid;
+    grid-template-columns: minmax(210px, 24%) minmax(0, 750px);
+    gap: clamp(34px, 7vw, 105px);
+    padding: 54px 0 80px;
+    color: #23334d;
+}
+.policy-nav { align-self: start; position: sticky; top: 24px; font-size: 15px; font-weight: 500 }
+.policy-nav a { display: block; padding: 13px 15px; border-left: 3px solid #e6edfa }
+.policy-nav a:hover { color: #144fc5 }
+.policy-nav a[aria-current] { border-color: var(--blue); background: #eff5ff; font-weight: 600; color: #1449b0 }
+.policy-text { line-height: 1.78; padding-right: 24px }
+.policy-text > p:first-child { font-size: 19px; line-height: 1.65; color: #142754; font-weight: 500 }
+.policy-text h2 { font: 600 23px/1.35 Poppins, sans-serif; margin: 34px 0 10px; color: #142754; scroll-margin-top: 25px }
+.policy-text h2::after { display: none }
+.policy-text p + p { margin-top: 14px }
+.policy-text a { color: #124db8; text-decoration: underline; text-underline-offset: 3px }
+.policy-text ul, .policy-text ol { margin: 12px 0 16px; padding-left: 24px }
+.policy-text li + li { margin-top: 10px }
+.policy-text li::marker { color: #2257b8; font-weight: 600 }
+.policy-text strong { font-weight: 600; color: #102964 }
+.policy-contact { border-top: 1px solid #d5e0f3; margin-top: 40px }
+.policy-contact address { max-width: none; margin-top: 14px; font-weight: 500 }
+@media (max-width: 820px) {
+    .policy-layout { display: flex; flex-direction: column; padding: 25px 0 64px; gap: 26px }
+    .policy-nav { position: static; display: grid; width: 100%; grid-template-columns: 1fr 1fr; font-size: 13px; gap: 5px }
+    .policy-nav a { padding: 8px; display: flex; align-items: center }
+    .policy-heading { padding-block: 28px }
+    .policy-text { padding-right: 0 }
+    .policy-text > p:first-child { font-size: 17px }
+    .policy-text h2 { font-size: 21px }
+}
+@media print {
+    header, footer, .policy-nav, .policy-heading nav { display: none }
+    .policy-layout { display: block; padding: 0 }
+    .policy-heading, .policy-heading h1, .policy-heading p { color: black; background: none }
+    .policy-text h2 { break-after: avoid }
+}
+/* Policy pages already contain a topic-specific contact link. */
+.call { display: none }
